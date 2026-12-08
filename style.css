@@ -2298,6 +2298,10 @@ body.op-studio-active #op-gallery-backdrop.op-visible {
 
 @media screen and (max-width: 1000px) {
 
+    body.op-studio-active {
+        --topBarBlockSize: 44px;
+    }
+
     /* Hide desktop docked portrait on phones/tablets to preserve reading space */
     body.op-studio-active #op-auto-portrait,
 body.op-studio-active #op-portrait-restore {
@@ -2305,27 +2309,60 @@ body.op-studio-active #op-portrait-restore {
     }
 
     body.op-studio-active #top-bar {
+        height: 44px !important;
         background: var(--op-surface-strong) !important;
         border-bottom: 1px solid var(--op-hairline) !important;
         box-shadow: none !important;
     }
 
     body.op-studio-active #top-settings-holder {
+        height: 44px !important;
         background: var(--op-surface-strong) !important;
         border-bottom: 1px solid var(--op-hairline);
         padding: 0 4px !important;
-        gap: 2px;
-        overflow-x: auto;
-        justify-content: space-between;
-        align-items: center;
+        gap: 0 !important;
+        overflow: visible !important;
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+    }
+
+    body.op-studio-active #top-settings-holder > .drawer {
+        flex: 1 1 0 !important;
+        min-width: 0 !important;
+        width: auto !important;
+        height: 44px !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+    }
+
+    body.op-studio-active #top-settings-holder > .drawer > .drawer-toggle {
+        width: 100% !important;
+        height: 44px !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
     }
 
     body.op-studio-active #top-settings-holder .drawer-icon {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
         font-size: 16px !important;
-        width: 32px !important;
-        height: 36px !important;
+        line-height: 1 !important;
+        width: 100% !important;
+        height: 44px !important;
+        padding: 0 !important;
+        margin: 0 !important;
         color: var(--op-text-muted) !important;
-        opacity: 0.85 !important;
+        opacity: 0.88 !important;
     }
 
     body.op-studio-active #top-settings-holder .drawer-icon.openIcon {
@@ -2334,25 +2371,39 @@ body.op-studio-active #op-portrait-restore {
     }
 
     body.op-studio-active #op-rail-extras {
-        display: flex;
-        flex-direction: row;
-        align-items: center;
-        gap: 2px;
-        margin-left: 4px;
-        padding-left: 6px;
+        flex: 0 0 auto !important;
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        height: 44px !important;
+        gap: 0 !important;
+        margin: 0 0 0 2px !important;
+        padding: 0 0 0 4px !important;
         border-left: 1px solid var(--op-hairline);
     }
 
     body.op-studio-active #op-rail-extras .op-rail-btn {
-        width: 34px;
-        height: 34px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
+        width: 30px !important;
+        height: 44px !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
         background: transparent;
         border: none;
         color: var(--op-text-muted);
         font-size: 15px;
+    }
+
+    body.op-studio-active #op-rail-extras .op-rail-btn svg {
+        width: 16px !important;
+        height: 16px !important;
+    }
+
+    body.op-studio-active #sheld {
+        top: 44px !important;
+        height: calc(100dvh - 44px) !important;
     }
 
     body.op-studio-active #chat {
@@ -2413,6 +2464,29 @@ body.op-studio-active .welcomeRecent .recentChatList .recentChat:nth-of-type(3) 
         font-size: 26px !important;
     }
 
+    /* Keep mobile 2-column card date & touch action buttons from overlapping */
+    body.op-studio-active .welcomeRecent .recentChatList .recentChat .chatNameContainer .chatDate {
+        font-size: 11px !important;
+        letter-spacing: 0.04em !important;
+        max-width: 50%;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    body.op-studio-active .welcomeRecent .recentChatList .recentChat .chatActions {
+        top: -2px !important;
+        right: -2px !important;
+        gap: 2px !important;
+    }
+
+    body.op-studio-active .welcomeRecent .recentChatList .recentChat .chatActions button {
+        padding: 3px 5px !important;
+        font-size: 10px !important;
+        min-width: 22px !important;
+        min-height: 22px !important;
+    }
+
     /* Mobile Borderless Character Gallery: Smooth 2-Column Fullscreen Overlay */
     body.op-studio-active #right-nav-panel {
         padding: 14px 14px 20px 14px !important;
@@ -2433,39 +2507,57 @@ body.op-studio-active #rm_print_characters_block .group_select {
         padding: 12px 12px !important;
     }
 
-    /* Mobile AI Message: Compact Avatar-on-Top Header -> 100% Full-Width Prose & Status Cards! */
+    /* Mobile AI Message: Crisp 28x28 Square Avatar-on-Top Header -> Full-Width Prose!
+       Explicitly overrides ST style.css `.avatar { flex: 1 }` and `.last_mes .mesAvatarWrapper` padding! */
     body.op-studio-active #chat .mes[is_user="false"]:not([is_system="true"]) {
         flex-direction: column !important;
         gap: 0 !important;
         padding: 10px 2px 12px 2px !important;
     }
 
-    body.op-studio-active #chat .mes[is_user="false"]:not([is_system="true"]) .mesAvatarWrapper {
-        width: 100% !important;
-        display: flex !important;
+    body.op-studio-active #chat .mes[is_user="false"]:not([is_system="true"]) .mesAvatarWrapper,
+body.op-studio-active #chat .last_mes[is_user="false"]:not([is_system="true"]) .mesAvatarWrapper {
+        width: auto !important;
+        max-width: 34px !important;
+        height: 28px !important;
+        align-self: flex-start !important;
+        display: inline-flex !important;
         flex-direction: row !important;
         align-items: center !important;
         justify-content: flex-start !important;
-        gap: 8px !important;
-        padding: 0 0 0 11px !important;
-        margin-bottom: -30px !important;
+        gap: 0 !important;
+        padding: 0 !important;
+        margin: 0 0 -29px 11px !important;
         position: relative;
         z-index: 2;
-        pointer-events: none;
     }
 
     body.op-studio-active #chat .mes[is_user="false"]:not([is_system="true"]) .mesAvatarWrapper .avatar {
+        flex: 0 0 28px !important;
+        width: 28px !important;
+        min-width: 28px !important;
+        max-width: 28px !important;
+        height: 28px !important;
+        min-height: 28px !important;
+        max-height: 28px !important;
+        aspect-ratio: 1 / 1 !important;
+        border-radius: 2px !important;
+        overflow: hidden !important;
+        display: block !important;
+    }
+
+    body.op-studio-active #chat .mes[is_user="false"]:not([is_system="true"]) .mesAvatarWrapper .avatar img {
         width: 28px !important;
         height: 28px !important;
-        border-radius: 2px !important;
-        pointer-events: auto;
-        flex-shrink: 0;
+        object-fit: cover !important;
+        object-position: center 15% !important;
+        display: block !important;
     }
 
     body.op-studio-active #chat .mes[is_user="false"]:not([is_system="true"]) .mesAvatarWrapper .mesIDDisplay,
 body.op-studio-active #chat .mes[is_user="false"]:not([is_system="true"]) .mesAvatarWrapper .mes_timer,
 body.op-studio-active #chat .mes[is_user="false"]:not([is_system="true"]) .mesAvatarWrapper .tokenCounterDisplay {
-        display: none;
+        display: none !important;
     }
 
     body.op-studio-active #chat .mes[is_user="false"]:not([is_system="true"]) .mes_block {
@@ -2482,7 +2574,8 @@ body.op-studio-active #chat .mes[is_user="false"]:not([is_system="true"]) .mesAv
     }
 
     body.op-studio-active.hideChatAvatars #chat .mes[is_user="false"]:not([is_system="true"]) .mesAvatarWrapper {
-        margin-bottom: 0 !important;
+        margin: 0 !important;
+        height: 0 !important;
     }
 
     body.op-studio-active.hideChatAvatars #chat .mes[is_user="false"]:not([is_system="true"]) .mes_block .ch_name {
@@ -2498,18 +2591,26 @@ body.op-studio-active #chat .mes[is_user="false"]:not([is_system="true"]) .mesAv
         gap: 10px !important;
     }
 
-    body.op-studio-active #chat .mes[is_user="true"] .mesAvatarWrapper {
-        width: 48px;
+    body.op-studio-active #chat .mes[is_user="true"] .mesAvatarWrapper,
+body.op-studio-active #chat .last_mes[is_user="true"] .mesAvatarWrapper {
+        width: 44px !important;
+        padding-bottom: 0 !important;
     }
 
     body.op-studio-active #chat .mes[is_user="true"] .mesAvatarWrapper .avatar {
-        width: 48px !important;
-        height: 48px !important;
+        flex: 0 0 44px !important;
+        width: 44px !important;
+        min-width: 44px !important;
+        max-width: 44px !important;
+        height: 44px !important;
+        min-height: 44px !important;
+        max-height: 44px !important;
+        aspect-ratio: 1 / 1 !important;
     }
 
     body.op-studio-active #chat .mes[is_user="true"] .mes_block {
         min-width: 0;
-        max-width: calc(100% - 62px);
+        max-width: calc(100% - 58px);
         padding: 12px 14px 14px 14px !important;
     }
 
