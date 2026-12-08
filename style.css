@@ -1,0 +1,2571 @@
+/* ==========================================================================
+   Obsidian Prism × Ivory Vellum — SillyTavern Studio Theme v2.1
+   Dual Aesthetic Architecture:
+     1) Night Mode (Default) : Obsidian Prism — Obsidian Void × Prismatic Light
+     2) Day Mode (.op-theme-day): Ivory Vellum — Warm Linen Paper × Terracotta Ink
+   Self-contained | Offline-safe | Native ST DOM | Responsive & A11y Compliant
+   ========================================================================== */
+
+body.op-studio-active {
+    /* ---- Night Mode Tokens (Obsidian Prism) ---- */
+    --SmartThemeBodyColor: rgba(235, 233, 228, 1);
+    --SmartThemeEmColor: rgba(188, 194, 210, 0.92);
+    --SmartThemeUnderlineColor: rgba(139, 233, 253, 1);
+    --SmartThemeQuoteColor: rgba(232, 182, 108, 1);
+    --SmartThemeBlurTintColor: rgba(9, 10, 16, 0.92);
+    --SmartThemeChatTintColor: rgba(7, 8, 13, 0.76);
+    --SmartThemeUserMesBlurTintColor: rgba(16, 20, 32, 0.84);
+    --SmartThemeBotMesBlurTintColor: rgba(9, 10, 16, 0.35);
+    --SmartThemeShadowColor: rgba(0, 0, 0, 0.95);
+    --SmartThemeBorderColor: rgba(255, 255, 255, 0.14);
+    --shadowWidth: 0;
+    --blurStrength: 14;
+    --SmartThemeBlurStrength: 14px;
+
+    --op-void: #050509;
+    --op-obsidian: #090a10;
+    --op-surface: rgba(11, 12, 19, 0.86);
+    --op-surface-strong: rgba(12, 13, 21, 0.95);
+    --op-surface-modal: rgba(7, 8, 13, 0.88);
+    --op-surface-elevated: rgba(20, 22, 34, 0.92);
+    --op-card-bg: #0b0c13;
+    --op-rail-bg: linear-gradient(180deg, rgba(7, 8, 13, 0.97) 0%, rgba(5, 5, 10, 0.99) 100%);
+    --op-chat-bg: rgba(7, 8, 13, 0.74);
+    --op-input-bg: rgba(9, 10, 16, 0.90);
+    --op-field-bg: rgba(6, 7, 12, 0.88);
+    --op-btn-bg: rgba(255, 255, 255, 0.045);
+    --op-btn-hover: rgba(255, 255, 255, 0.10);
+
+    /* Architectural Hairlines */
+    --op-hairline: rgba(255, 255, 255, 0.12);
+    --op-hairline-mid: rgba(255, 255, 255, 0.22);
+    --op-hairline-bright: rgba(255, 255, 255, 0.44);
+    --op-rule-grad: linear-gradient(90deg, rgba(255, 255, 255, 0.44) 0%, rgba(255, 255, 255, 0.14) 68%, transparent 100%);
+
+    /* Typography Palette */
+    --op-text-primary: var(--SmartThemeBodyColor, #ebe9e4);
+    --op-text-bright: #f7f5f0;
+    --op-text-muted: rgba(188, 193, 208, 0.68);
+    --op-text-subtle: rgba(154, 160, 178, 0.52);
+    --op-text-em: var(--SmartThemeEmColor, rgba(188, 194, 210, 0.92));
+    --op-text-quote: var(--SmartThemeQuoteColor, #e8b66c);
+    --op-placeholder: rgba(182, 188, 204, 0.50);
+
+    /* Accent Spectrum */
+    --op-cyan: #38e8ff;
+    --op-ice: #8be9fd;
+    --op-violet: #9d5cff;
+    --op-magenta: #e056fd;
+    --op-gold: #e9b96c;
+    --op-champagne: #fff2ce;
+    --op-accent-primary: #38e8ff;
+    --op-accent-warm: #e9b96c;
+    --op-danger: #ff6b81;
+    --op-ok: #5eead4;
+
+    /* Component Accents (Swapped Cleanly in Day Mode) */
+    --op-rail-active-bar: linear-gradient(180deg, var(--op-violet) 0%, var(--op-cyan) 100%);
+    --op-rail-active-glow: 0 0 10px var(--op-cyan), 0 0 18px rgba(157, 92, 255, 0.72);
+    --op-rail-active-bg: linear-gradient(90deg, rgba(56, 232, 255, 0.13) 0%, transparent 100%);
+    --op-bot-bar-bg: linear-gradient(180deg, var(--op-champagne) 0%, var(--op-gold) 34%, rgba(233, 185, 108, 0.45) 76%, rgba(233, 185, 108, 0.04) 100%);
+    --op-bot-bar-glow: 0 0 10px rgba(233, 185, 108, 0.56), 0 0 22px rgba(233, 185, 108, 0.22);
+    --op-user-card-bg: linear-gradient(138deg, rgba(32, 62, 82, 0.42) 0%, rgba(12, 14, 23, 0.88) 44%, rgba(17, 14, 27, 0.86) 100%);
+    --op-user-card-border: rgba(255, 255, 255, 0.22);
+    --op-user-card-shadow: inset 0 1px 0 rgba(125, 232, 255, 0.28), 0 12px 34px rgba(0, 0, 0, 0.50);
+    --op-user-card-corner: radial-gradient(ellipse at 0% 0%, rgba(56, 232, 255, 0.28) 0%, rgba(56, 232, 255, 0.08) 45%, transparent 74%);
+    --op-user-card-topline: linear-gradient(90deg, #8be9fd 0%, rgba(56, 232, 255, 0.65) 36%, transparent 100%);
+    --op-user-avatar-frame: linear-gradient(135deg, #c084fc 0%, #e879f9 34%, #38e8ff 72%, #9d5cff 100%);
+    --op-user-avatar-glow: 0 0 18px rgba(157, 92, 255, 0.44), 0 0 28px rgba(56, 232, 255, 0.22), 0 10px 26px rgba(0, 0, 0, 0.52);
+    --op-input-prism: linear-gradient(90deg, transparent 2%, rgba(157, 92, 255, 0.48) 15%, #a855f7 29%, #e879f9 41%, #38e8ff 54%, #fbbf24 70%, rgba(255, 242, 206, 0.85) 82%, transparent 98%);
+    --op-input-bloom: linear-gradient(90deg, transparent 0%, rgba(168, 85, 247, 0.46) 26%, rgba(56, 232, 255, 0.42) 52%, rgba(251, 191, 36, 0.34) 76%, transparent 100%);
+    --op-portrait-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 4px -4px 32px rgba(233, 185, 108, 0.24), -4px 6px 34px rgba(157, 92, 255, 0.16), 0 20px 50px rgba(0, 0, 0, 0.65);
+    --op-card-float-shadow: 0 14px 36px rgba(0, 0, 0, 0.54);
+    --op-card-hover-shadow: 0 22px 50px rgba(0, 0, 0, 0.72), 0 0 26px rgba(157, 92, 255, 0.24);
+    --op-snow-color-a: rgba(255, 255, 255, 0.72);
+    --op-snow-color-b: rgba(186, 236, 255, 0.55);
+    --op-snow-color-c: rgba(255, 240, 204, 0.52);
+    --op-scroll-thumb: rgba(255, 255, 255, 0.18);
+    --op-scroll-hover: rgba(233, 185, 108, 0.55);
+
+    /* Typography Stacks (Offline-safe Editorial Serif + Humanist Sans) */
+    --op-font-display: "Playfair Display", "Newsreader", "Didot", "Cormorant Garamond", "STZhongsong", "STSong", "Noto Serif SC", "Source Han Serif SC", "Songti SC", Georgia, serif;
+    --op-font-editorial: "Newsreader", "Cormorant Garamond", Georgia, "STSong", "Noto Serif SC", "Source Han Serif SC", "Songti SC", "PingFang SC", "Microsoft YaHei", serif;
+    --op-font-ui: "Inter", "Segoe UI", "PingFang SC", "Noto Sans SC", "Microsoft YaHei UI", system-ui, -apple-system, sans-serif;
+    --op-font-mono: "JetBrains Mono", "Cascadia Code", "Noto Sans Mono", Consolas, monospace;
+
+    /* Structural Layout Tokens */
+    --op-rail-width: 60px;
+    --op-masthead-height: 62px;
+    --op-portrait-width: clamp(260px, 27.5vw, 396px);
+    --op-stage-gap: 20px;
+
+    /* ST Root Bridges */
+    --mainFontFamily: var(--op-font-ui);
+    --monoFontFamily: var(--op-font-mono);
+    --avatar-base-border-radius: 0px;
+    --avatar-base-border-radius-rounded: 4px;
+    --interactable-outline-color: var(--op-accent-primary);
+    --interactable-outline-color-faint: rgba(56, 232, 255, 0.25);
+}
+
+/* ==========================================================================
+   0B. Day Mode Override — Ivory Vellum (象牙暖笺 · 人文极简暖色)
+   Activated via body.op-theme-day (Extension toggle) OR Ivory Vellum.json
+   ========================================================================== */
+
+body.op-studio-active.op-theme-day {
+    --op-void: #f4f1ea;
+    --op-obsidian: #faf8f4;
+    --op-surface: rgba(250, 248, 244, 0.92);
+    --op-surface-strong: rgba(252, 250, 246, 0.98);
+    --op-surface-modal: rgba(244, 240, 232, 0.94);
+    --op-surface-elevated: #ebe5d9;
+    --op-card-bg: #e7e1d5;
+    --op-rail-bg: linear-gradient(180deg, rgba(247, 244, 237, 0.98) 0%, rgba(239, 234, 224, 0.99) 100%);
+    --op-chat-bg: rgba(252, 250, 246, 0.88);
+    --op-input-bg: rgba(253, 251, 247, 0.96);
+    --op-field-bg: rgba(240, 235, 225, 0.90);
+    --op-btn-bg: rgba(44, 38, 32, 0.045);
+    --op-btn-hover: rgba(201, 100, 66, 0.11);
+
+    /* Warm Ink Hairlines */
+    --op-hairline: rgba(38, 32, 26, 0.12);
+    --op-hairline-mid: rgba(38, 32, 26, 0.22);
+    --op-hairline-bright: rgba(201, 100, 66, 0.54);
+    --op-rule-grad: linear-gradient(90deg, rgba(38, 32, 26, 0.34) 0%, rgba(38, 32, 26, 0.10) 68%, transparent 100%);
+
+    /* Deep Espresso-Charcoal Ink + Terracotta Quotes */
+    --op-text-primary: #262320;
+    --op-text-bright: #151413;
+    --op-text-muted: #665f56;
+    --op-text-subtle: #7f766c;
+    --op-text-em: #5c554c;
+    --op-text-quote: #a84b2a;
+    --op-placeholder: rgba(102, 95, 86, 0.65);
+
+    /* Warm Terracotta, Clay & Botanical Sage Accents */
+    --op-cyan: #c96442;
+    --op-ice: #b55434;
+    --op-violet: #d97757;
+    --op-magenta: #c96442;
+    --op-gold: #be7f32;
+    --op-champagne: #f2d5b0;
+    --op-accent-primary: #c96442;
+    --op-accent-warm: #c96442;
+    --op-danger: #c4433b;
+    --op-ok: #426b56;
+
+    /* Day Component Surfaces */
+    --op-rail-active-bar: linear-gradient(180deg, #d97757 0%, #c96442 100%);
+    --op-rail-active-glow: 0 0 10px rgba(201, 100, 66, 0.32);
+    --op-rail-active-bg: linear-gradient(90deg, rgba(201, 100, 66, 0.11) 0%, transparent 100%);
+    --op-bot-bar-bg: linear-gradient(180deg, #d97757 0%, #c96442 42%, rgba(201, 100, 66, 0.32) 82%, rgba(201, 100, 66, 0.04) 100%);
+    --op-bot-bar-glow: none;
+    --op-user-card-bg: linear-gradient(140deg, #ede7db 0%, #f5f1e8 60%, #efe9dd 100%);
+    --op-user-card-border: rgba(38, 32, 26, 0.14);
+    --op-user-card-shadow: 0 8px 26px rgba(42, 32, 22, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+    --op-user-card-corner: radial-gradient(ellipse at 0% 0%, rgba(201, 100, 66, 0.12) 0%, transparent 68%);
+    --op-user-card-topline: linear-gradient(90deg, #c96442 0%, rgba(217, 119, 87, 0.45) 42%, transparent 100%);
+    --op-user-avatar-frame: linear-gradient(135deg, #d97757 0%, #c96442 52%, #d4a36a 100%);
+    --op-user-avatar-glow: 0 10px 26px rgba(44, 34, 24, 0.14);
+    --op-input-prism: linear-gradient(90deg, transparent 4%, rgba(201, 100, 66, 0.28) 20%, #c96442 44%, #d97757 62%, #d4a36a 80%, transparent 96%);
+    --op-input-bloom: linear-gradient(90deg, transparent 8%, rgba(201, 100, 66, 0.16) 45%, rgba(212, 163, 106, 0.14) 75%, transparent 94%);
+    --op-portrait-shadow: 0 18px 46px rgba(36, 28, 20, 0.16), 0 0 0 1px rgba(38, 32, 26, 0.10);
+    --op-card-float-shadow: 0 10px 30px rgba(42, 34, 24, 0.11);
+    --op-card-hover-shadow: 0 20px 44px rgba(42, 34, 24, 0.20);
+    --op-snow-color-a: rgba(201, 100, 66, 0.26);
+    --op-snow-color-b: rgba(180, 140, 92, 0.28);
+    --op-snow-color-c: rgba(255, 255, 255, 0.85);
+    --op-scroll-thumb: rgba(38, 32, 26, 0.20);
+    --op-scroll-hover: rgba(201, 100, 66, 0.55);
+
+    /* Bridge ST Theme Variables & Invert Hardcoded Dark-Mode White/Grey Tokens for High Contrast! */
+    --SmartThemeBodyColor: #262320;
+    --SmartThemeEmColor: #5c554c;
+    --SmartThemeQuoteColor: #a84b2a;
+    --SmartThemeUnderlineColor: #c96442;
+    --SmartThemeBlurTintColor: rgba(252, 250, 246, 0.97);
+    --SmartThemeChatTintColor: rgba(252, 250, 246, 0.88);
+    --SmartThemeUserMesBlurTintColor: rgba(237, 231, 219, 0.92);
+    --SmartThemeBotMesBlurTintColor: rgba(252, 250, 246, 0.72);
+    --SmartThemeBorderColor: rgba(38, 32, 26, 0.16);
+    --SmartThemeShadowColor: rgba(42, 34, 24, 0.08);
+
+    --white100: #1b1917;
+    --white70a: rgba(34, 30, 26, 0.78);
+    --white60a: rgba(34, 30, 26, 0.68);
+    --white50a: rgba(38, 33, 28, 0.58);
+    --white30a: rgba(38, 33, 28, 0.14);
+    --white20a: rgba(38, 33, 28, 0.12);
+    --grey70: #5b544c;
+    --grey75: #4c453e;
+    --grey7070a: rgba(76, 69, 62, 0.78);
+    --grey50: #6d655c;
+    --grey5050a: rgba(109, 101, 92, 0.45);
+    --grey30: #877e73;
+    --grey10: #ebe5d9;
+    --ivory: #262320;
+}
+
+/* ==========================================================================
+   1. Canvas Atmosphere (Obsidian Aurora in Night / Warm Sunlit Paper in Day)
+   ========================================================================== */
+
+html:has(body.op-studio-active),
+body.op-studio-active {
+    background-color: var(--op-void) !important;
+    color: var(--op-text-primary);
+    font-family: var(--op-font-ui);
+    overflow-x: hidden;
+    transition: background-color 280ms ease, color 280ms ease;
+}
+
+body.op-studio-active #bg1,
+body.op-studio-active #bg_custom {
+    background-color: var(--op-void);
+    filter: brightness(0.42) contrast(1.08) saturate(0.84);
+    transition: opacity 280ms ease, filter 280ms ease;
+}
+
+body.op-studio-active.op-theme-day #bg1,
+body.op-studio-active.op-theme-day #bg_custom {
+    opacity: 0.10 !important;
+    filter: sepia(0.35) brightness(1.15) saturate(0.45);
+}
+
+/* Night: Upper-Center Diagonal Prismatic Aurora Beam */
+body.op-studio-active::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    background:
+        linear-gradient(
+            154deg,
+            transparent 0%,
+            transparent 23.0%,
+            rgba(157, 92, 255, 0.14) 23.5%,
+            rgba(224, 86, 253, 0.50) 24.0%,
+            rgba(255, 242, 206, 0.88) 24.35%,
+            rgba(56, 232, 255, 0.60) 24.72%,
+            rgba(157, 92, 255, 0.13) 25.25%,
+            transparent 26.0%,
+            transparent 100%
+        ),
+        radial-gradient(ellipse 34% 16% at 49% 6%, rgba(157, 92, 255, 0.22) 0%, rgba(56, 232, 255, 0.11) 48%, transparent 80%),
+        radial-gradient(ellipse 22% 11% at 59% 3%, rgba(233, 185, 108, 0.16) 0%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse 52% 36% at 50% 8%, #000 0%, rgba(0, 0, 0, 0.68) 48%, transparent 82%);
+    mask-image: radial-gradient(ellipse 52% 36% at 50% 8%, #000 0%, rgba(0, 0, 0, 0.68) 48%, transparent 82%);
+}
+
+/* Night: Subtle Bottom-Left Reflection & Vignette */
+body.op-studio-active::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    background:
+        radial-gradient(ellipse 20% 26% at 2% 96%, rgba(157, 92, 255, 0.22) 0%, rgba(56, 232, 255, 0.08) 42%, transparent 74%),
+        radial-gradient(circle at 50% 45%, transparent 48%, rgba(3, 3, 7, 0.62) 100%);
+}
+
+/* Day: Warm Ivory Vellum Sunlit Paper Glow + Tactile Cotton Rag Grain */
+body.op-studio-active.op-theme-day::before {
+    -webkit-mask-image: none;
+    mask-image: none;
+    background:
+        radial-gradient(ellipse 46% 32% at 68% 0%, rgba(217, 119, 87, 0.13) 0%, rgba(235, 198, 152, 0.09) 48%, transparent 80%),
+        radial-gradient(ellipse 36% 28% at 14% 100%, rgba(201, 100, 66, 0.08) 0%, transparent 72%);
+}
+
+body.op-studio-active.op-theme-day::after {
+    background-image:
+        radial-gradient(circle at 50% 45%, transparent 56%, rgba(132, 112, 88, 0.09) 100%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E");
+}
+
+/* Minimalist Scrollbars */
+body.op-studio-active ::-webkit-scrollbar, body.op-studio-active::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+}
+
+body.op-studio-active ::-webkit-scrollbar-track, body.op-studio-active::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+body.op-studio-active ::-webkit-scrollbar-thumb, body.op-studio-active::-webkit-scrollbar-thumb {
+    background: var(--op-scroll-thumb);
+    border-radius: 0;
+}
+
+body.op-studio-active ::-webkit-scrollbar-thumb:hover, body.op-studio-active::-webkit-scrollbar-thumb:hover {
+    background: var(--op-scroll-hover);
+}
+
+/* Accessible High-Contrast Focus Ring */
+body.op-studio-active :focus-visible {
+    outline: 1.5px solid var(--op-accent-primary) !important;
+    outline-offset: 2px;
+}
+
+/* ==========================================================================
+   2. Desktop Architecture — Left Slim Rail, Masthead & Smooth Left-Slide Drawers
+   ========================================================================== */
+
+@media screen and (min-width: 1001px) {
+
+    /* Top Editorial Masthead: "SillyTavern —————————" */
+    body.op-studio-active #top-bar {
+        position: fixed !important;
+        top: 0 !important;
+        left: var(--op-rail-width) !important;
+        right: 0 !important;
+        width: auto !important;
+        height: var(--op-masthead-height) !important;
+        margin: 0 !important;
+        padding: 0 28px 0 24px !important;
+        display: flex !important;
+        align-items: center;
+        gap: 20px;
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        pointer-events: none;
+        z-index: 3000;
+    }
+
+    body.op-studio-active #top-bar::before {
+        content: "SillyTavern";
+        font-family: var(--op-font-display);
+        font-size: clamp(24px, 2.25vw, 33px);
+        font-weight: 400;
+        letter-spacing: 0.015em;
+        color: var(--op-text-bright);
+        line-height: 1;
+        white-space: nowrap;
+    }
+
+    body.op-studio-active #top-bar::after {
+        content: "";
+        flex: 0 1 260px;
+        min-width: 72px;
+        height: 1px;
+        background: var(--op-rule-grad);
+        transform: translateY(2px);
+    }
+
+    /* Far-Left Vertical Slim Navigation Rail (NO backdrop-filter/transform on parent
+       so position:fixed drawers nested inside stay anchored to viewport!) */
+    body.op-studio-active #top-settings-holder {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        bottom: 0 !important;
+        width: var(--op-rail-width) !important;
+        height: 100dvh !important;
+        margin: 0 !important;
+        padding: 0 0 14px 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        gap: 4px;
+        background: var(--op-rail-bg) !important;
+        border-right: 1px solid var(--op-hairline);
+        z-index: 3010;
+    }
+
+    body.op-studio-active #top-settings-holder::before {
+        content: "ST //";
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: var(--op-masthead-height);
+        flex-shrink: 0;
+        font-family: var(--op-font-display);
+        font-style: italic;
+        font-size: 16px;
+        font-weight: 500;
+        letter-spacing: 0.08em;
+        color: var(--op-text-bright);
+        border-bottom: 1px solid var(--op-hairline);
+        margin-bottom: 8px;
+    }
+
+    body.op-studio-active #top-settings-holder > .drawer {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        position: static;
+    }
+
+    body.op-studio-active #top-settings-holder > .drawer > .drawer-toggle {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        position: relative;
+    }
+
+    body.op-studio-active #top-settings-holder .drawer-icon,
+body.op-studio-active #op-rail-extras .op-rail-btn {
+        width: 44px;
+        height: 40px;
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        font-size: 16.5px !important;
+        color: var(--op-text-muted);
+        opacity: 1 !important;
+        filter: none !important;
+        border-radius: 0;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        position: relative;
+        transition: color 180ms ease, background-color 180ms ease, transform 180ms ease;
+    }
+
+    body.op-studio-active #top-settings-holder .drawer-icon:hover,
+body.op-studio-active #op-rail-extras .op-rail-btn:hover {
+        color: var(--op-text-bright);
+        background: var(--op-btn-bg);
+    }
+
+    body.op-studio-active #top-settings-holder .drawer-icon.openIcon,
+body.op-studio-active #op-rail-extras .op-rail-btn.op-active {
+        color: var(--op-text-bright) !important;
+        background: var(--op-rail-active-bg);
+    }
+
+    body.op-studio-active #top-settings-holder .drawer-icon.openIcon::after {
+        content: "";
+        position: absolute;
+        left: -8px;
+        top: 6px;
+        bottom: 6px;
+        width: 2.5px;
+        background: var(--op-rail-active-bar);
+        box-shadow: var(--op-rail-active-glow);
+    }
+
+    /* Companion Extension Bottom Rail Utility Dock (Day/Night & Snow toggles) */
+    body.op-studio-active #op-rail-extras {
+        margin-top: auto;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        padding-top: 10px;
+        border-top: 1px solid var(--op-hairline);
+    }
+
+    /* ----------------------------------------------------------------------
+       REQ #4: ALL Left-Rail Tool Drawers Slide Out Smoothly FROM THE LEFT!
+       ---------------------------------------------------------------------- */
+    body.op-studio-active .drawer-content:not(#right-nav-panel) {
+        position: fixed !important;
+        top: 0 !important;
+        bottom: 0 !important;
+        left: var(--op-rail-width) !important;
+        right: auto !important;
+        margin: 0 !important;
+        width: clamp(380px, 34vw, 520px) !important;
+        min-width: 340px !important;
+        max-width: calc(100dvw - var(--op-rail-width) - 24px) !important;
+        height: 100dvh !important;
+        max-height: 100dvh !important;
+        padding: 20px 22px 24px 22px !important;
+        border: none !important;
+        border-right: 1px solid var(--op-hairline-mid) !important;
+        border-radius: 0 !important;
+        background: var(--op-surface-strong) !important;
+        backdrop-filter: blur(22px);
+        -webkit-backdrop-filter: blur(22px);
+        box-shadow: 24px 0 64px rgba(0, 0, 0, 0.45) !important;
+        z-index: 3500 !important;
+        transform: translateX(-28px);
+        opacity: 0;
+        transition:
+            transform 340ms cubic-bezier(0.16, 1, 0.3, 1),
+            opacity 260ms ease,
+            display 340ms allow-discrete !important;
+    }
+
+    /* Wider ergonomic canvas for rich settings drawers */
+    body.op-studio-active #WorldInfo,
+body.op-studio-active #user-settings-block,
+body.op-studio-active #Backgrounds,
+body.op-studio-active #rm_extensions_block,
+body.op-studio-active #PersonaManagement {
+        width: clamp(540px, 52vw, 820px) !important;
+    }
+
+    body.op-studio-active.op-theme-day .drawer-content:not(#right-nav-panel) {
+        box-shadow: 20px 0 56px rgba(42, 32, 22, 0.14) !important;
+    }
+
+    body.op-studio-active .drawer-content:not(#right-nav-panel).openDrawer {
+        display: flex !important;
+        flex-direction: column !important;
+        height: 100dvh !important;
+        overflow-y: auto !important;
+        transform: translateX(0);
+        opacity: 1;
+    }
+
+    @starting-style {
+
+        body.op-studio-active .drawer-content:not(#right-nav-panel).openDrawer {
+            transform: translateX(-32px);
+            opacity: 0;
+        }
+    
+}
+
+    /* ----------------------------------------------------------------------
+       REQ #3: Borderless Floating Pop-Out Character Gallery Overlay (#right-nav-panel)
+       Detaches cleanly from old cramped sidebar into an art museum modal!
+       ---------------------------------------------------------------------- */
+    body.op-studio-active #right-nav-panel.fillRight {
+        position: fixed !important;
+        inset: 26px 32px 26px calc(var(--op-rail-width) + 28px) !important;
+        width: auto !important;
+        height: auto !important;
+        max-height: none !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 26px 34px 28px 34px !important;
+        background: var(--op-surface-modal) !important;
+        backdrop-filter: blur(26px) saturate(1.12);
+        -webkit-backdrop-filter: blur(26px) saturate(1.12);
+        border: 1px solid var(--op-hairline) !important;
+        border-radius: 6px !important;
+        box-shadow: 0 32px 96px rgba(0, 0, 0, 0.65) !important;
+        z-index: 3600 !important;
+        transform: scale(0.975) translateY(8px);
+        opacity: 0;
+        transition:
+            transform 320ms cubic-bezier(0.16, 1, 0.3, 1),
+            opacity 240ms ease,
+            display 320ms allow-discrete !important;
+    }
+
+    body.op-studio-active.op-theme-day #right-nav-panel.fillRight {
+        box-shadow: 0 28px 80px rgba(44, 34, 24, 0.18) !important;
+    }
+
+    body.op-studio-active #right-nav-panel.fillRight.openDrawer {
+        display: flex !important;
+        flex-direction: column !important;
+        transform: scale(1) translateY(0);
+        opacity: 1;
+    }
+
+    @starting-style {
+
+        body.op-studio-active #right-nav-panel.fillRight.openDrawer {
+            transform: scale(0.97) translateY(10px);
+            opacity: 0;
+        }
+    
+}
+
+    /* ======================================================================
+       Main Stage (#sheld) — Clean Full Canvas & Auto-Portrait Split
+       ====================================================================== */
+
+    body.op-studio-active #sheld {
+        position: fixed !important;
+        top: var(--op-masthead-height) !important;
+        bottom: 18px !important;
+        left: calc(var(--op-rail-width) + var(--op-stage-gap)) !important;
+        right: var(--op-stage-gap) !important;
+        width: auto !important;
+        max-width: min(1320px, calc(100dvw - var(--op-rail-width) - 40px));
+        height: auto !important;
+        max-height: none !important;
+        margin: 0 auto !important;
+        z-index: 30;
+    }
+
+    /* Lobby View: Full airy widescreen gallery canvas */
+    body.op-studio-active #sheld:has(.welcomePanel) {
+        max-width: min(1480px, calc(100dvw - var(--op-rail-width) - 44px)) !important;
+    }
+
+    /* When Left Portrait is Open (Auto Portrait #op-auto-portrait OR native .zoomed_avatar[forChar] OR waifuMode) */
+    body.op-studio-active:has(#op-auto-portrait:not(.op-collapsed)) #sheld,
+body.op-studio-active:has(.zoomed_avatar[forChar]:not([style*="display: none"])) #sheld,
+body.op-studio-active.waifuMode #sheld {
+        top: var(--op-masthead-height) !important;
+        bottom: 18px !important;
+        height: auto !important;
+        max-height: none !important;
+        max-width: none !important;
+        margin: 0 !important;
+        left: calc(var(--op-rail-width) + var(--op-portrait-width) + 40px) !important;
+        right: 22px !important;
+    }
+
+    /* Unified Left Tall HD Character Portrait Frame (#op-auto-portrait & .zoomed_avatar[forChar]) */
+    body.op-studio-active #op-auto-portrait,
+body.op-studio-active .zoomed_avatar[forChar],
+body.op-studio-active.waifuMode .zoomed_avatar[forChar] {
+        position: fixed !important;
+        top: var(--op-masthead-height) !important;
+        left: calc(var(--op-rail-width) + 20px) !important;
+        right: auto !important;
+        bottom: 18px !important;
+        width: var(--op-portrait-width) !important;
+        max-width: var(--op-portrait-width) !important;
+        height: calc(100dvh - var(--op-masthead-height) - 18px) !important;
+        max-height: none !important;
+        aspect-ratio: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: var(--op-card-bg) !important;
+        border: none !important;
+        border-radius: 2px !important;
+        overflow: hidden !important;
+        filter: none !important;
+        box-shadow: var(--op-portrait-shadow) !important;
+        z-index: 40 !important;
+        transition: opacity 280ms ease, transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    body.op-studio-active #op-auto-portrait.op-collapsed {
+        opacity: 0;
+        pointer-events: none;
+        transform: translateX(-24px);
+    }
+
+    /* Night: Luminous Warm-Gold & Pearl Frame Edge */
+    body.op-studio-active:not(.op-theme-day) #op-auto-portrait::before,
+body.op-studio-active:not(.op-theme-day) .zoomed_avatar[forChar]::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 4;
+        pointer-events: none;
+        padding: 1.5px;
+        background: linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.24) 0%,
+            rgba(255, 242, 206, 0.88) 34%,
+            rgba(233, 185, 108, 0.68) 54%,
+            rgba(255, 255, 255, 0.18) 80%,
+            rgba(233, 185, 108, 0.50) 100%
+        );
+        -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+    }
+
+    /* Native Zoomed Avatar Fallback Name Overlay */
+    body.op-studio-active .zoomed_avatar[forChar]::after {
+        content: attr(forChar);
+        position: absolute;
+        left: 22px;
+        right: 22px;
+        bottom: 44px;
+        z-index: 3;
+        pointer-events: none;
+        font-family: var(--op-font-display);
+        font-size: clamp(24px, 2.3vw, 34px);
+        font-weight: 400;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #f8f6f2;
+        line-height: 1.1;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        text-shadow: 0 2px 20px rgba(0, 0, 0, 0.88);
+    }
+
+    body.op-studio-active #op-auto-portrait .op-portrait-img,
+body.op-studio-active .zoomed_avatar[forChar] .zoomed_avatar_img {
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important;
+        object-position: center 14% !important;
+        border-radius: 0 !important;
+        display: block;
+    }
+
+    body.op-studio-active .zoomed_avatar[forChar] .zoomed_avatar_container {
+        position: relative;
+        width: 100% !important;
+        height: 100% !important;
+        display: block;
+    }
+
+    body.op-studio-active #op-auto-portrait .op-portrait-scrim,
+body.op-studio-active .zoomed_avatar[forChar] .zoomed_avatar_container::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+        background: linear-gradient(
+            180deg,
+            rgba(8, 8, 12, 0.10) 0%,
+            transparent 28%,
+            transparent 58%,
+            rgba(6, 6, 10, 0.62) 78%,
+            rgba(5, 5, 9, 0.92) 100%
+        );
+    }
+
+    body.op-studio-active .zoomed_avatar[forChar] .zoomed_avatar_container::after {
+        content: "01 // CHARACTER PORTRAIT";
+        position: absolute;
+        left: 24px;
+        right: 22px;
+        bottom: 20px;
+        z-index: 3;
+        pointer-events: none;
+        font-family: var(--op-font-ui);
+        font-size: 10.5px;
+        font-weight: 500;
+        letter-spacing: 0.28em;
+        color: rgba(242, 240, 234, 0.72);
+        text-shadow: 0 1px 10px rgba(0, 0, 0, 0.85);
+    }
+
+    /* Auto Portrait Editorial Caption Layer */
+    body.op-studio-active #op-auto-portrait .op-portrait-meta {
+        position: absolute;
+        left: 22px;
+        right: 22px;
+        bottom: 20px;
+        z-index: 3;
+        pointer-events: none;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    body.op-studio-active #op-auto-portrait .op-portrait-name {
+        font-family: var(--op-font-display);
+        font-size: clamp(24px, 2.3vw, 35px);
+        font-weight: 400;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #f8f6f2;
+        line-height: 1.1;
+        text-shadow: 0 2px 22px rgba(0, 0, 0, 0.90);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    body.op-studio-active #op-auto-portrait .op-portrait-sub {
+        font-family: var(--op-font-ui);
+        font-size: 10.5px;
+        font-weight: 500;
+        letter-spacing: 0.26em;
+        text-transform: uppercase;
+        color: rgba(242, 239, 232, 0.74);
+        text-shadow: 0 1px 10px rgba(0, 0, 0, 0.88);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    body.op-studio-active #op-auto-portrait .op-portrait-close,
+body.op-studio-active .zoomed_avatar[forChar] .panelControlBar {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        z-index: 5;
+        background: rgba(10, 11, 16, 0.64);
+        color: #f5f3ee;
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        padding: 5px 9px;
+        font-size: 11px;
+        letter-spacing: 0.08em;
+        cursor: pointer;
+        backdrop-filter: blur(8px);
+        opacity: 0;
+        transition: opacity 200ms ease, background-color 180ms ease;
+    }
+
+    body.op-studio-active #op-auto-portrait:hover .op-portrait-close,
+body.op-studio-active #op-auto-portrait .op-portrait-close:focus-visible,
+body.op-studio-active .zoomed_avatar[forChar]:hover .panelControlBar {
+        opacity: 1;
+    }
+
+    body.op-studio-active #op-auto-portrait .op-portrait-close:hover {
+        background: rgba(201, 100, 66, 0.85);
+        border-color: transparent;
+    }
+
+    /* Subtle Restore Tab When User Collapses Portrait */
+    body.op-studio-active #op-portrait-restore {
+        position: fixed;
+        left: calc(var(--op-rail-width) + 8px);
+        top: calc(var(--op-masthead-height) + 14px);
+        z-index: 45;
+        padding: 7px 11px;
+        background: var(--op-surface-strong);
+        color: var(--op-text-muted);
+        border: 1px solid var(--op-hairline-mid);
+        font-size: 11px;
+        letter-spacing: 0.14em;
+        cursor: pointer;
+        backdrop-filter: blur(10px);
+        transition: color 180ms ease, border-color 180ms ease;
+    }
+
+    body.op-studio-active #op-portrait-restore:hover {
+        color: var(--op-text-bright);
+        border-color: var(--op-accent-primary);
+    }
+
+    /* Visual Novel / Expression Holder also docks seamlessly on left */
+    body.op-studio-active.waifuMode #expression-wrapper {
+        position: fixed !important;
+        top: var(--op-masthead-height) !important;
+        left: calc(var(--op-rail-width) + 20px) !important;
+        bottom: 18px !important;
+        width: var(--op-portrait-width) !important;
+        height: calc(100dvh - var(--op-masthead-height) - 18px) !important;
+        z-index: 35 !important;
+        display: flex !important;
+        background: var(--op-card-bg);
+        box-shadow: var(--op-portrait-shadow);
+        overflow: hidden;
+    }
+
+    body.op-studio-active.waifuMode .expression-holder {
+        position: relative !important;
+        width: 100% !important;
+        height: 100% !important;
+        max-width: 100% !important;
+        max-height: 100% !important;
+        margin: 0 !important;
+        filter: none !important;
+    }
+
+    body.op-studio-active.waifuMode img.expression {
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important;
+        object-position: center top !important;
+    }
+
+}
+
+/* ==========================================================================
+   3. External Lobby — Infinite Scrollable Editorial Bento Gallery (REQ #1 & #2)
+   ========================================================================== */
+
+body.op-studio-active #chat:has(.welcomePanel) {
+    background: transparent !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border: none !important;
+    padding: 0 6px 16px 2px !important;
+    box-shadow: none !important;
+    overflow-y: auto !important;
+}
+
+body.op-studio-active .welcomePanel,
+body.op-studio-active.bubblechat .welcomePanel {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    width: 100%;
+    height: auto !important;
+}
+
+body.op-studio-active .welcomePanel .welcomeHeaderTitle {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    min-height: 18px;
+    margin: 0;
+    padding: 0;
+}
+
+body.op-studio-active .welcomePanel .welcomeHeaderLogo {
+    display: none;
+}
+
+body.op-studio-active .welcomePanel .welcomeHeaderVersionDisplay {
+    font-family: var(--op-font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+    color: var(--op-text-subtle);
+    flex-grow: 0;
+}
+
+body.op-studio-active .welcomePanel .welcomeHeaderTitle .mes_button {
+    color: var(--op-text-muted);
+    font-size: 12px;
+    padding: 2px 5px;
+}
+
+body.op-studio-active .welcomePanel .welcomeHeaderTitle .mes_button:hover {
+    color: var(--op-text-bright);
+}
+
+body.op-studio-active .welcomePanel .welcomeHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 4px;
+}
+
+body.op-studio-active .welcomePanel .recentChatsTitle {
+    font-family: var(--op-font-ui);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.34em;
+    text-transform: uppercase;
+    color: var(--op-text-muted);
+}
+
+body.op-studio-active .welcomePanel .welcomeShortcuts {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+body.op-studio-active .welcomePanel .welcomeShortcuts .menu_button {
+    background: var(--op-btn-bg) !important;
+    border: 1px solid var(--op-hairline) !important;
+    border-radius: 0 !important;
+    padding: 4px 10px !important;
+    font-size: 11px !important;
+    letter-spacing: 0.06em;
+    color: var(--op-text-muted) !important;
+}
+
+body.op-studio-active .welcomePanel .welcomeShortcuts .menu_button:hover {
+    border-color: var(--op-hairline-bright) !important;
+    color: var(--op-text-bright) !important;
+    background: var(--op-btn-hover) !important;
+}
+
+body.op-studio-active .welcomePanel .welcomeShortcuts .welcomeShortcutsSeparator {
+    color: var(--op-hairline-mid);
+}
+
+/* REQ #1: Infinite Bento Grid — Card 1 Hero (2 cols × 2 rows on 4-col grid OR 1.15fr/1fr)
+   + Cards 2..3 stacked beside Hero + Cards 4..∞ flowing cleanly below! */
+body.op-studio-active .welcomeRecent .recentChatList {
+    display: grid !important;
+    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+    grid-auto-rows: 224px;
+    gap: 16px !important;
+    width: 100%;
+    padding-bottom: 24px;
+}
+
+/* Automatically unhide ALL recent chats beyond ST's default collapsed 3! */
+body.op-studio-active .welcomeRecent .recentChatList .recentChat.hidden {
+    display: flex !important;
+}
+
+/* Hide redundant collapse chevron since all cards flow smoothly */
+body.op-studio-active .welcomeRecent .recentChatList .showMoreChats {
+    display: none !important;
+}
+
+body.op-studio-active .welcomePanel .recentChatList .noRecentChat {
+    grid-column: 1 / -1;
+    min-height: 220px;
+    border: 1px solid var(--op-hairline);
+    background: var(--op-surface);
+    align-items: center;
+    color: var(--op-text-muted);
+    font-family: var(--op-font-editorial);
+}
+
+/* Bento Proportions:
+   Card 1 (Hero): Left 3 cols × 2 rows (~proportional tall portrait/editorial stage)
+   Card 2 & 3   : Right 3 cols × 1 row each
+   Card 4..∞    : 3-column infinite gallery rows (each spans 2 of 6 cols!) */
+body.op-studio-active .welcomeRecent .recentChatList .recentChat {
+    grid-column: span 2;
+    position: relative;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-end !important;
+    align-items: stretch !important;
+    padding: 20px 22px !important;
+    border-radius: 2px !important;
+    border: none !important;
+    background: var(--op-card-bg) !important;
+    overflow: hidden !important;
+    isolation: isolate;
+    gap: 0 !important;
+    box-shadow: var(--op-card-float-shadow);
+    transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 280ms ease;
+}
+
+body.op-studio-active .welcomeRecent .recentChatList .recentChat:nth-of-type(1) {
+    grid-column: span 3;
+    grid-row: span 2;
+    padding: 26px 28px !important;
+}
+
+body.op-studio-active .welcomeRecent .recentChatList .recentChat:nth-of-type(2),
+body.op-studio-active .welcomeRecent .recentChatList .recentChat:nth-of-type(3) {
+    grid-column: span 3;
+}
+
+/* Subtle Hairline Rim Only in Night; Pure Warm Paper Elevation in Day */
+body.op-studio-active:not(.op-theme-day) .welcomeRecent .recentChatList .recentChat {
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16), var(--op-card-float-shadow);
+}
+
+body.op-studio-active .welcomeRecent .recentChatList .recentChat:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--op-card-hover-shadow);
+}
+
+/* Featured Hero Card Frame: Prismatic Glow (Night) / Editorial Terracotta Accent (Day) */
+body.op-studio-active:not(.op-theme-day) .welcomeRecent .recentChatList .recentChat:nth-of-type(1) {
+    box-shadow:
+        -4px 0 24px rgba(157, 92, 255, 0.34),
+        4px 2px 26px rgba(56, 232, 255, 0.24),
+        0 0 30px rgba(233, 185, 108, 0.16),
+        0 20px 48px rgba(0, 0, 0, 0.65);
+}
+
+body.op-studio-active:not(.op-theme-day) .welcomeRecent .recentChatList .recentChat:nth-of-type(1)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    padding: 1.75px;
+    background: conic-gradient(
+        from 210deg at 50% 50%,
+        #38e8ff 0deg,
+        #9d5cff 62deg,
+        #f472b6 118deg,
+        #fff2ce 175deg,
+        #f59e0b 228deg,
+        #38e8ff 296deg,
+        #a855f7 360deg
+    );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+}
+
+body.op-studio-active.op-theme-day .welcomeRecent .recentChatList .recentChat:nth-of-type(1)::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    z-index: 3;
+    pointer-events: none;
+    background: linear-gradient(90deg, #c96442 0%, #d97757 60%, #e5b77b 100%);
+}
+
+/* REQ #2: Proportional Full-Bleed Crisp Artwork (No Stretching, Clean Focal Point) */
+body.op-studio-active .welcomeRecent .recentChatList .recentChat .avatar {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+body.op-studio-active .welcomeRecent .recentChatList .recentChat .avatar img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center 18% !important;
+    border: none !important;
+    border-radius: 0 !important;
+    filter: brightness(0.88) contrast(1.04);
+    transition: transform 560ms cubic-bezier(0.22, 1, 0.36, 1), filter 300ms ease;
+    will-change: transform;
+}
+
+body.op-studio-active .welcomeRecent .recentChatList .recentChat:hover .avatar img {
+    transform: scale(1.04);
+    filter: brightness(0.96) contrast(1.06);
+}
+
+/* Scrim Over Artwork (Always Dark-Bottom Scrim so White Editorial Titles Have >8:1 Contrast!) */
+body.op-studio-active .welcomeRecent .recentChatList .recentChat::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(
+        180deg,
+        rgba(8, 8, 12, 0.48) 0%,
+        rgba(8, 8, 12, 0.08) 36%,
+        rgba(8, 8, 12, 0.42) 66%,
+        rgba(6, 6, 10, 0.90) 100%
+    );
+}
+
+body.op-studio-active .welcomeRecent .recentChatList .recentChat .recentChatInfo {
+    position: relative;
+    z-index: 2;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-end !important;
+    align-self: stretch !important;
+    height: 100%;
+    width: 100%;
+    gap: 8px;
+    overflow: visible !important;
+}
+
+body.op-studio-active .welcomeRecent .recentChatList .recentChat .chatNameContainer {
+    position: static;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+}
+
+body.op-studio-active .welcomeRecent .recentChatList .recentChat .chatNameContainer .chatName {
+    white-space: normal;
+    overflow: visible;
+    line-height: 1.18;
+}
+
+body.op-studio-active .welcomeRecent .recentChatList .recentChat .chatNameContainer .chatName > span {
+    display: none;
+}
+
+body.op-studio-active .welcomeRecent .recentChatList .recentChat .chatNameContainer .characterName {
+    font-family: var(--op-font-display);
+    font-size: clamp(20px, 1.75vw, 27px);
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: #f8f6f2;
+    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.85);
+}
+
+body.op-studio-active .welcomeRecent .recentChatList .recentChat:nth-of-type(1) .characterName {
+    font-size: clamp(30px, 2.8vw, 42px);
+    letter-spacing: 0.12em;
+    display: block;
+    margin-bottom: 4px;
+}
+
+/* Date Stamp + Short Dash "12.06 —" */
+body.op-studio-active .welcomeRecent .recentChatList .recentChat .chatNameContainer .chatDate {
+    position: absolute;
+    top: 0;
+    left: 0;
+    font-family: var(--op-font-editorial);
+    font-size: 13.5px;
+    letter-spacing: 0.14em;
+    color: rgba(248, 246, 242, 0.92);
+    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.80);
+}
+
+body.op-studio-active .welcomeRecent .recentChatList .recentChat .chatNameContainer .chatDate::after {
+    content: "";
+    display: block;
+    width: 15px;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.72);
+    margin-top: 7px;
+}
+
+body.op-studio-active .welcomeRecent .recentChatList .recentChat .recentChatPinned {
+    top: 16px;
+    right: 16px;
+    left: auto;
+    z-index: 4;
+    color: var(--op-gold);
+}
+
+body.op-studio-active .welcomeRecent .recentChatList .recentChat .chatActions {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    z-index: 5;
+    opacity: 0;
+    gap: 4px;
+    transition: opacity 180ms ease;
+}
+
+body.op-studio-active .welcomeRecent .recentChatList .recentChat:hover .chatActions,
+body.op-studio-active .welcomeRecent .recentChatList .recentChat:focus-within .chatActions {
+    opacity: 1;
+}
+
+body.op-studio-active .welcomeRecent .recentChatList .recentChat .chatActions button {
+    background: rgba(10, 11, 16, 0.76) !important;
+    border: 1px solid rgba(255, 255, 255, 0.22) !important;
+    border-radius: 0 !important;
+    color: #f8f6f2 !important;
+    padding: 5px 7px !important;
+    backdrop-filter: blur(8px);
+}
+
+body.op-studio-active .welcomeRecent .recentChatList .recentChat .chatActions button:hover {
+    border-color: var(--op-accent-primary) !important;
+    color: var(--op-accent-primary) !important;
+}
+
+body.op-studio-active .welcomeRecent .recentChatList .recentChat .chatMessageContainer {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+body.op-studio-active .welcomeRecent .recentChatList .recentChat .chatMessageContainer .chatMessage {
+    font-family: var(--op-font-editorial);
+    font-size: 13px;
+    letter-spacing: 0.05em;
+    line-height: 1.5;
+    color: rgba(238, 235, 228, 0.82);
+    -webkit-line-clamp: 1 !important;
+    line-clamp: 1 !important;
+    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.85);
+}
+
+body.op-studio-active .welcomeRecent .recentChatList .recentChat:nth-of-type(1) .chatMessage {
+    font-size: 14.5px;
+    letter-spacing: 0.08em;
+    padding-top: 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.20);
+}
+
+body.op-studio-active .welcomeRecent .recentChatList .recentChat .chatStats {
+    opacity: 0;
+    font-family: var(--op-font-mono);
+    font-size: 10.5px;
+    color: rgba(228, 225, 218, 0.72);
+    transition: opacity 180ms ease;
+    white-space: nowrap;
+}
+
+body.op-studio-active .welcomeRecent .recentChatList .recentChat:hover .chatStats {
+    opacity: 0.88;
+}
+
+/* ==========================================================================
+   4. REQ #3: Floating Borderless Character Gallery Modal (#right-nav-panel)
+   ========================================================================== */
+
+body.op-studio-active #rm_characters_block {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* Editorial "ARCHIVE ———————————" Gallery Title */
+body.op-studio-active #rm_characters_block::before {
+    content: "ARCHIVE";
+    display: block;
+    font-family: var(--op-font-display);
+    font-size: clamp(26px, 2.4vw, 34px);
+    font-weight: 400;
+    letter-spacing: 0.28em;
+    color: var(--op-text-bright);
+    line-height: 1.15;
+    padding: 0 0 14px 0;
+    margin-bottom: 10px;
+    background: var(--op-rule-grad) no-repeat right calc(50% - 5px) / calc(100% - 210px) 1px;
+}
+
+/* Quiet De-cluttered Floating Controls Above Gallery */
+body.op-studio-active #CharListButtonAndHotSwaps {
+    margin-bottom: 6px;
+    opacity: 0.62;
+    transition: opacity 200ms ease;
+}
+
+body.op-studio-active #CharListButtonAndHotSwaps:hover,
+body.op-studio-active #CharListButtonAndHotSwaps:focus-within {
+    opacity: 1;
+}
+
+body.op-studio-active #charListFixedTop {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--op-hairline);
+}
+
+body.op-studio-active #rm_button_bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+body.op-studio-active #charListFixedTop .text_pole,
+body.op-studio-active #charListFixedTop .menu_button,
+body.op-studio-active #rm_print_characters_pagination .menu_button {
+    padding: 6px 11px !important;
+    font-size: 12px !important;
+    background: var(--op-btn-bg) !important;
+    border: 1px solid var(--op-hairline) !important;
+    border-radius: 2px !important;
+    color: var(--op-text-primary) !important;
+}
+
+body.op-studio-active #rm_print_characters_pagination {
+    opacity: 0.68;
+    font-size: 12px;
+    transition: opacity 180ms ease;
+}
+
+body.op-studio-active #rm_print_characters_pagination:hover {
+    opacity: 1;
+}
+
+/* Airy Multi-Column Borderless Independent Portrait Cards (aspect-ratio 3:4!) */
+body.op-studio-active #rm_print_characters_block,
+body.op-studio-active.charListGrid #rm_print_characters_block {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fill, minmax(176px, 1fr)) !important;
+    grid-auto-rows: max-content !important;
+    gap: 22px !important;
+    align-content: start !important;
+    padding: 10px 8px 28px 4px !important;
+    overflow-y: auto !important;
+}
+
+body.op-studio-active #rm_print_characters_block .empty_block,
+body.op-studio-active #rm_print_characters_block .text_block,
+body.op-studio-active #rm_print_characters_block .bogus_folder_select_back {
+    grid-column: 1 / -1;
+}
+
+/* Completely BORDERLESS Floating Gallery Portrait Cards */
+body.op-studio-active #rm_print_characters_block .character_select,
+body.op-studio-active #rm_print_characters_block .group_select,
+body.op-studio-active #rm_print_characters_block .bogus_folder_select:not(.bogus_folder_select_back),
+body.op-studio-active.charListGrid #rm_print_characters_block .character_select,
+body.op-studio-active.charListGrid #rm_print_characters_block .group_select,
+body.op-studio-active.charListGrid #rm_print_characters_block .bogus_folder_select:not(.bogus_folder_select_back) {
+    position: relative !important;
+    width: 100% !important;
+    max-width: none !important;
+    aspect-ratio: 3 / 4 !important;
+    min-height: 210px;
+    height: auto !important;
+    padding: 16px 15px !important;
+    margin: 0 !important;
+    border-radius: 4px !important;
+    border: none !important;
+    outline: none !important;
+    background: var(--op-card-bg) !important;
+    overflow: hidden !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-end !important;
+    align-items: flex-start !important;
+    isolation: isolate;
+    cursor: pointer;
+    box-shadow: var(--op-card-float-shadow);
+    transition:
+        transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 300ms ease;
+}
+
+body.op-studio-active #rm_print_characters_block .character_select:hover,
+body.op-studio-active #rm_print_characters_block .group_select:hover,
+body.op-studio-active #rm_print_characters_block .bogus_folder_select:not(.bogus_folder_select_back):hover {
+    transform: translateY(-6px) scale(1.015);
+    box-shadow: var(--op-card-hover-shadow);
+}
+
+body.op-studio-active #rm_print_characters_block .character_select .avatar,
+body.op-studio-active #rm_print_characters_block .group_select .avatar,
+body.op-studio-active #rm_print_characters_block .bogus_folder_select:not(.bogus_folder_select_back) .avatar {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+body.op-studio-active #rm_print_characters_block .character_select .avatar img,
+body.op-studio-active #rm_print_characters_block .group_select .avatar img,
+body.op-studio-active #rm_print_characters_block .bogus_folder_select:not(.bogus_folder_select_back) .avatar img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center 16% !important;
+    border: none !important;
+    border-radius: 0 !important;
+    filter: brightness(0.92) contrast(1.03);
+    transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1), filter 280ms ease;
+    will-change: transform;
+}
+
+body.op-studio-active #rm_print_characters_block .character_select:hover .avatar img,
+body.op-studio-active #rm_print_characters_block .group_select:hover .avatar img {
+    transform: scale(1.05);
+    filter: brightness(1.0) contrast(1.05);
+}
+
+/* Soft Bottom Vignette For Effortless Serif Readability */
+body.op-studio-active #rm_print_characters_block .character_select::before,
+body.op-studio-active #rm_print_characters_block .group_select::before,
+body.op-studio-active #rm_print_characters_block .bogus_folder_select:not(.bogus_folder_select_back)::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(
+        180deg,
+        transparent 0%,
+        transparent 52%,
+        rgba(8, 8, 12, 0.56) 76%,
+        rgba(6, 6, 10, 0.90) 100%
+    );
+}
+
+body.op-studio-active #rm_print_characters_block .character_select_container,
+body.op-studio-active #rm_print_characters_block .group_select_container {
+    position: static !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+}
+
+body.op-studio-active #rm_print_characters_block .character_name_block,
+body.op-studio-active #rm_print_characters_block .group_name_block {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    margin: 0;
+}
+
+body.op-studio-active #rm_print_characters_block .character_select .ch_name,
+body.op-studio-active #rm_print_characters_block .group_select .ch_name,
+body.op-studio-active #rm_print_characters_block .bogus_folder_select .ch_name {
+    font-family: var(--op-font-display) !important;
+    font-size: 17px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.08em;
+    color: #f8f6f2 !important;
+    text-align: left !important;
+    max-width: 100% !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.88);
+    display: block;
+}
+
+body.op-studio-active #rm_print_characters_block .character_select .ch_name::after,
+body.op-studio-active #rm_print_characters_block .group_select .ch_name::after {
+    content: "";
+    display: block;
+    width: 16px;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.72);
+    margin-top: 7px;
+    transition: width 260ms ease, background-color 260ms ease;
+}
+
+body.op-studio-active #rm_print_characters_block .character_select:hover .ch_name::after,
+body.op-studio-active #rm_print_characters_block .group_select:hover .ch_name::after {
+    width: 34px;
+    background: var(--op-accent-warm);
+}
+
+body.op-studio-active #rm_print_characters_block .ch_description,
+body.op-studio-active #rm_print_characters_block .tags_inline,
+body.op-studio-active #rm_print_characters_block .ch_additional_info,
+body.op-studio-active #rm_print_characters_block .ch_avatar_url,
+body.op-studio-active #rm_print_characters_block .character_version,
+body.op-studio-active #rm_print_characters_block .ch_assistant {
+    display: none !important;
+}
+
+body.op-studio-active #rm_print_characters_block .ch_fav_icon {
+    position: absolute;
+    top: 10px;
+    right: 11px;
+    z-index: 3;
+    font-size: 12px;
+    color: var(--op-gold);
+    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.9);
+}
+
+/* ==========================================================================
+   5. Active Chat Canvas & Editorial Message System (Night + Anthropic Day)
+   ========================================================================== */
+
+body.op-studio-active #chat {
+    background: var(--op-chat-bg) !important;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--op-hairline) !important;
+    border-radius: 2px !important;
+    padding: 24px 30px 30px 30px !important;
+    gap: 20px;
+    box-shadow: 0 10px 32px rgba(0, 0, 0, 0.08);
+    text-shadow: none !important;
+}
+
+body.op-studio-active.waifuMode #chat {
+    border-radius: 2px !important;
+}
+
+body.op-studio-active #chat .mes,
+body.op-studio-active.bubblechat #chat .mes {
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 10px 4px !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    align-items: flex-start;
+}
+
+/* ---- 5A. AI / Bot Message (Open Editorial Prose + Warm Gold / Terracotta Rule) ---- */
+body.op-studio-active #chat .mes[is_user="false"]:not([is_system="true"]) {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+}
+
+body.op-studio-active #chat .mes[is_user="false"]:not([is_system="true"]) .mesAvatarWrapper {
+    flex: 0 0 auto;
+    width: 68px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding-top: 2px;
+}
+
+body.op-studio-active #chat .mes[is_user="false"]:not([is_system="true"]) .mesAvatarWrapper .avatar {
+    width: 68px !important;
+    height: 68px !important;
+    border-radius: 2px !important;
+    border: 1px solid var(--op-hairline-mid) !important;
+    overflow: hidden;
+    background: var(--op-card-bg);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    transition: border-color 200ms ease, transform 200ms ease;
+}
+
+body.op-studio-active #chat .mes[is_user="false"]:not([is_system="true"]) .mesAvatarWrapper .avatar:hover {
+    border-color: var(--op-accent-warm) !important;
+    transform: scale(1.02);
+}
+
+body.op-studio-active #chat .mes[is_user="false"]:not([is_system="true"]) .mesAvatarWrapper .avatar img {
+    width: 100% !important;
+    height: 100% !important;
+    border-radius: 0 !important;
+    border: none !important;
+    object-fit: cover;
+    object-position: center 15%;
+}
+
+body.op-studio-active #chat .mes[is_user="false"]:not([is_system="true"]) .mes_block {
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 0 0 6px 22px !important;
+    margin: 0 !important;
+}
+
+body.op-studio-active #chat .mes[is_user="false"]:not([is_system="true"]) .mes_block::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 3px;
+    bottom: 6px;
+    width: 2px;
+    background: var(--op-bot-bar-bg);
+    box-shadow: var(--op-bot-bar-glow);
+}
+
+body.op-studio-active #chat .mes[is_user="false"]:not([is_system="true"]) .ch_name {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+body.op-studio-active #chat .mes[is_user="false"]:not([is_system="true"]) .name_text {
+    font-family: var(--op-font-display);
+    font-size: calc(var(--mainFontSize) * 1.52);
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: var(--op-text-bright);
+    line-height: 1.15;
+}
+
+body.op-studio-active #chat .mes .timestamp {
+    font-family: var(--op-font-ui);
+    font-size: calc(var(--mainFontSize) * 0.78);
+    color: var(--op-text-muted);
+    letter-spacing: 0.03em;
+    margin-left: 14px;
+}
+
+body.op-studio-active #chat .mes[is_user="false"]:not([is_system="true"]) .mes_text {
+    font-family: var(--op-font-editorial);
+    font-size: calc(var(--mainFontSize) * 1.09);
+    line-height: 1.82;
+    letter-spacing: 0.015em;
+    color: var(--op-text-primary);
+    padding: 0 10px 0 0;
+}
+
+body.op-studio-active #chat .mes_text p {
+    margin: 0 0 0.92em 0;
+}
+
+body.op-studio-active #chat .mes_text p:last-child {
+    margin-bottom: 0;
+}
+
+body.op-studio-active #chat .mes_text em,
+body.op-studio-active #chat .mes_text i {
+    color: var(--op-text-em);
+    font-style: italic;
+}
+
+body.op-studio-active #chat .mes_text q {
+    color: var(--op-text-quote);
+}
+
+body.op-studio-active #chat .mes_text q::before,
+body.op-studio-active #chat .mes_text q::after {
+    content: "";
+}
+
+body.op-studio-active #chat .mes_text strong,
+body.op-studio-active #chat .mes_text b {
+    color: var(--op-text-bright);
+    font-weight: 600;
+}
+
+body.op-studio-active #chat .mes_text a {
+    color: var(--op-accent-primary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+body.op-studio-active #chat .mes_text blockquote {
+    border-left: 2px solid var(--op-accent-warm);
+    background: var(--op-btn-bg);
+    padding: 8px 14px;
+    margin: 10px 0;
+    color: var(--op-text-em);
+}
+
+body.op-studio-active #chat .mes_text pre,
+body.op-studio-active #chat .mes_text code {
+    font-family: var(--op-font-mono);
+    background: var(--op-field-bg);
+    border: 1px solid var(--op-hairline);
+    border-radius: 2px;
+}
+
+body.op-studio-active #chat .mes_text pre {
+    padding: 12px 14px;
+    overflow-x: auto;
+}
+
+body.op-studio-active #chat .mes_text code {
+    padding: 1px 5px;
+    font-size: 0.88em;
+}
+
+body.op-studio-active #chat .mes_text pre code {
+    border: none;
+    padding: 0;
+    background: transparent;
+}
+
+/* ---- 5B. User Message (Right-Aligned Architectural Card + Framed Square Portrait) ---- */
+body.op-studio-active #chat .mes[is_user="true"] {
+    display: flex !important;
+    flex-direction: row-reverse !important;
+    justify-content: flex-start !important;
+    align-items: flex-start !important;
+    gap: 16px !important;
+    padding: 12px 4px !important;
+}
+
+body.op-studio-active #chat .mes[is_user="true"] .mesAvatarWrapper {
+    flex: 0 0 auto;
+    width: 94px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+body.op-studio-active #chat .mes[is_user="true"] .mesAvatarWrapper .avatar {
+    position: relative;
+    width: 94px !important;
+    height: 94px !important;
+    border-radius: 2px !important;
+    padding: 2px !important;
+    border: none !important;
+    background: var(--op-user-avatar-frame) !important;
+    box-shadow: var(--op-user-avatar-glow);
+    overflow: hidden;
+}
+
+body.op-studio-active #chat .mes[is_user="true"] .mesAvatarWrapper .avatar img {
+    width: 100% !important;
+    height: 100% !important;
+    border-radius: 1px !important;
+    border: none !important;
+    object-fit: cover;
+    object-position: center 15%;
+    display: block;
+}
+
+body.op-studio-active #chat .mes[is_user="true"] .mes_block {
+    position: relative;
+    flex: 0 1 auto !important;
+    min-width: min(300px, calc(100% - 118px));
+    max-width: min(64%, 540px);
+    padding: 16px 22px 20px 22px !important;
+    margin: 0 !important;
+    border-radius: 2px !important;
+    border: 1px solid var(--op-user-card-border) !important;
+    background: var(--op-user-card-bg) !important;
+    box-shadow: var(--op-user-card-shadow);
+    overflow: hidden;
+}
+
+body.op-studio-active #chat .mes[is_user="true"] .mes_block::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 180px;
+    height: 96px;
+    pointer-events: none;
+    background: var(--op-user-card-corner);
+}
+
+body.op-studio-active #chat .mes[is_user="true"] .mes_block::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 68%;
+    height: 1.5px;
+    pointer-events: none;
+    background: var(--op-user-card-topline);
+}
+
+body.op-studio-active #chat .mes[is_user="true"] .ch_name {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 4px;
+}
+
+body.op-studio-active #chat .mes[is_user="true"] .name_text {
+    font-family: var(--op-font-display);
+    font-size: calc(var(--mainFontSize) * 1.32);
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--op-text-bright);
+}
+
+body.op-studio-active #chat .mes[is_user="true"] .mes_text {
+    position: relative;
+    z-index: 1;
+    font-family: var(--op-font-editorial);
+    font-size: calc(var(--mainFontSize) * 1.04);
+    line-height: 1.74;
+    letter-spacing: 0.03em;
+    color: var(--op-text-bright);
+    padding: 0;
+}
+
+body.op-studio-active #chat .mes[is_user="true"] .mes_text::before {
+    content: "";
+    display: block;
+    width: 14px;
+    height: 1px;
+    background: var(--op-hairline-bright);
+    margin: 4px 0 12px 0;
+}
+
+/* System Messages & Controls */
+body.op-studio-active #chat .mes[is_system="true"] {
+    border: 1px solid var(--op-hairline) !important;
+    background: var(--op-surface) !important;
+    padding: 12px 18px !important;
+    margin: 6px 0 !important;
+}
+
+body.op-studio-active #chat .mes .mes_buttons {
+    opacity: 0.36;
+    transition: opacity 180ms ease;
+    gap: 6px;
+}
+
+body.op-studio-active #chat .mes:hover .mes_buttons,
+body.op-studio-active #chat .mes:focus-within .mes_buttons {
+    opacity: 0.95;
+}
+
+body.op-studio-active #chat .mes .mes_button {
+    color: var(--op-text-muted);
+}
+
+body.op-studio-active #chat .mes .mes_button:hover {
+    color: var(--op-text-bright);
+}
+
+body.op-studio-active .mes_reasoning_details {
+    border: 1px solid var(--op-hairline);
+    background: var(--op-surface);
+    border-radius: 2px !important;
+    margin-bottom: 10px;
+}
+
+/* ==========================================================================
+   6. Bottom Input Bar (#form_sheld / #send_form) + Winter Christmas Snowfall!
+   ========================================================================== */
+
+@keyframes op-snow-drift {
+    0% {
+        background-position: 0px 0px, 40px 10px, 80px -15px;
+    }
+    100% {
+        background-position: 54px 48px, -28px 64px, 32px 52px;
+    }
+}
+
+body.op-studio-active #form_sheld {
+    margin: 14px 0 0 0 !important;
+    padding: 0 !important;
+    position: relative;
+    z-index: 35;
+}
+
+body.op-studio-active #send_form {
+    position: relative !important;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    background: var(--op-input-bg) !important;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--op-hairline-mid) !important;
+    border-radius: 2px !important;
+    padding: 6px 10px !important;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+    overflow: hidden !important;
+    transition: border-color 220ms ease, box-shadow 220ms ease;
+}
+
+body.op-studio-active.op-theme-day #send_form {
+    box-shadow: 0 8px 26px rgba(42, 34, 24, 0.08);
+}
+
+body.op-studio-active #send_form:focus-within {
+    border-color: var(--op-hairline-bright) !important;
+}
+
+/* Pure-CSS Winter Snowfall Shimmer Layer Inside Input Bar (Disabled cleanly by .op-snow-off or reduced-motion) */
+body.op-studio-active:not(.op-snow-off):not(.op-canvas-snow) #send_form::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.72;
+    background-image:
+        radial-gradient(1.4px 1.4px at 14% 26%, var(--op-snow-color-a) 50%, transparent 100%),
+        radial-gradient(1.1px 1.1px at 42% 68%, var(--op-snow-color-b) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 73% 34%, var(--op-snow-color-c) 50%, transparent 100%),
+        radial-gradient(1px 1px at 88% 72%, var(--op-snow-color-a) 50%, transparent 100%),
+        radial-gradient(1.2px 1.2px at 28% 82%, var(--op-snow-color-b) 50%, transparent 100%),
+        radial-gradient(1.3px 1.3px at 61% 18%, var(--op-snow-color-a) 50%, transparent 100%);
+    background-size: 160px 48px, 120px 64px, 200px 52px;
+    animation: op-snow-drift 11s linear infinite;
+}
+
+/* Signature Bottom Prism / Terracotta Horizon Line */
+body.op-studio-active #send_form::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    pointer-events: none;
+    z-index: 3;
+    background: var(--op-input-prism);
+}
+
+/* Companion Extension Micro-Canvas Winter Snowfall Overlay */
+body.op-studio-active #op-snow-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.92;
+}
+
+body.op-studio-active.op-snow-off #op-snow-canvas {
+    display: none !important;
+}
+
+body.op-studio-active #nonQRFormItems {
+    position: relative;
+    z-index: 2;
+    align-items: center;
+    column-gap: 8px;
+}
+
+body.op-studio-active #leftSendForm {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0 10px 0 4px !important;
+    border-right: 1px solid var(--op-hairline);
+}
+
+body.op-studio-active #rightSendForm {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0 4px 0 10px !important;
+    border-left: 1px solid var(--op-hairline);
+}
+
+body.op-studio-active #leftSendForm > div,
+body.op-studio-active #rightSendForm > div {
+    color: var(--op-text-muted) !important;
+    opacity: 1 !important;
+    font-size: 16px !important;
+    width: 34px !important;
+    height: 34px !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 180ms ease;
+}
+
+body.op-studio-active #leftSendForm > div:hover,
+body.op-studio-active #rightSendForm > div:hover {
+    color: var(--op-text-bright) !important;
+}
+
+body.op-studio-active #send_but {
+    color: var(--op-accent-primary) !important;
+}
+
+body.op-studio-active #mes_stop {
+    color: var(--op-danger) !important;
+}
+
+body.op-studio-active #send_textarea {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    color: var(--op-text-bright) !important;
+    font-family: var(--op-font-ui) !important;
+    font-size: calc(var(--mainFontSize) * 0.96) !important;
+    letter-spacing: 0.03em;
+    padding: 9px 10px !important;
+    min-height: 38px;
+}
+
+body.op-studio-active #send_textarea::placeholder {
+    color: var(--op-placeholder) !important;
+    letter-spacing: 0.05em;
+}
+
+body.op-studio-active #send_textarea:focus {
+    outline: none !important;
+}
+
+/* ==========================================================================
+   7. Drawers, Popups, Menus & Controls (Both Night & Day High-Contrast Safe)
+   ========================================================================== */
+
+body.op-studio-active .drawer-content,
+body.op-studio-active #options,
+body.op-studio-active #extensionsMenu,
+body.op-studio-active .popup,
+body.op-studio-active dialog.popup,
+body.op-studio-active .list-group,
+body.op-studio-active .select2-dropdown {
+    background: var(--op-surface-strong) !important;
+    color: var(--op-text-primary) !important;
+    border: 1px solid var(--op-hairline-mid) !important;
+    border-radius: 2px !important;
+}
+
+body.op-studio-active .drawer-content h3,
+body.op-studio-active .drawer-content h4,
+body.op-studio-active .popup h3,
+body.op-studio-active .popup h4 {
+    font-family: var(--op-font-display);
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: var(--op-text-bright);
+}
+
+body.op-studio-active .menu_button,
+body.op-studio-active button.menu_button,
+body.op-studio-active .popup-button-ok,
+body.op-studio-active .popup-button-cancel {
+    background: var(--op-btn-bg) !important;
+    color: var(--op-text-primary) !important;
+    border: 1px solid var(--op-hairline) !important;
+    border-radius: 2px !important;
+    transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease;
+}
+
+body.op-studio-active .menu_button:hover,
+body.op-studio-active button.menu_button:hover,
+body.op-studio-active .popup-button-ok:hover {
+    background: var(--op-btn-hover) !important;
+    border-color: var(--op-hairline-bright) !important;
+    color: var(--op-text-bright) !important;
+}
+
+body.op-studio-active .text_pole,
+body.op-studio-active textarea.text_pole,
+body.op-studio-active select.text_pole,
+body.op-studio-active .drawer-content input[type="text"],
+body.op-studio-active .drawer-content input[type="search"],
+body.op-studio-active .drawer-content input[type="number"],
+body.op-studio-active .drawer-content select,
+body.op-studio-active .drawer-content textarea {
+    background: var(--op-field-bg) !important;
+    color: var(--op-text-primary) !important;
+    border: 1px solid var(--op-hairline) !important;
+    border-radius: 2px !important;
+}
+
+body.op-studio-active .text_pole:focus,
+body.op-studio-active .drawer-content select:focus,
+body.op-studio-active .drawer-content input:focus,
+body.op-studio-active .drawer-content textarea:focus {
+    border-color: var(--op-accent-primary) !important;
+}
+
+body.op-studio-active input[type="range"] {
+    accent-color: var(--op-accent-warm);
+}
+
+body.op-studio-active input[type="checkbox"] {
+    accent-color: var(--op-accent-primary);
+}
+
+body.op-studio-active .options-content a,
+body.op-studio-active #extensionsMenu > .extension_container > div,
+body.op-studio-active #extensionsMenu > div:not(.extension_container),
+body.op-studio-active .list-group .list-group-item {
+    color: var(--op-text-primary) !important;
+    opacity: 0.88 !important;
+    border-radius: 0 !important;
+    padding: 8px 12px !important;
+}
+
+body.op-studio-active .options-content a:hover,
+body.op-studio-active #extensionsMenu > .extension_container > div:hover,
+body.op-studio-active #extensionsMenu > div:not(.extension_container):hover,
+body.op-studio-active .list-group .list-group-item:hover {
+    opacity: 1 !important;
+    background: var(--op-btn-hover) !important;
+    color: var(--op-text-bright) !important;
+}
+
+body.op-studio-active .inline-drawer-header,
+body.op-studio-active .standoutHeader {
+    background: var(--op-btn-bg) !important;
+    border: 1px solid var(--op-hairline) !important;
+    border-radius: 2px !important;
+}
+
+body.op-studio-active .settingsSectionWrap {
+    border: 1px solid var(--op-hairline) !important;
+    border-radius: 2px !important;
+}
+
+/* --------------------------------------------------------------------------
+   7B. Day Mode Prompt Manager & Preset List High-Contrast Legibility Fix
+   Eliminates invisible white-on-cream disabled entries & muddy black drop-shadows!
+   -------------------------------------------------------------------------- */
+
+body.op-studio-active.op-theme-day .drawer-content,
+body.op-studio-active.op-theme-day .drawer-content .toggle-description,
+body.op-studio-active.op-theme-day .drawer-content .title_restorable,
+body.op-studio-active.op-theme-day #completion_prompt_manager,
+body.op-studio-active.op-theme-day #completion_prompt_manager .completion_prompt_manager_header,
+body.op-studio-active.op-theme-day #completion_prompt_manager .completion_prompt_manager_list_head,
+body.op-studio-active.op-theme-day #completion_prompt_manager .prompt_manager_prompt_tokens {
+    color: var(--op-text-primary) !important;
+    text-shadow: none !important;
+}
+
+body.op-studio-active.op-theme-day #completion_prompt_manager .completion_prompt_manager_header,
+body.op-studio-active.op-theme-day #completion_prompt_manager .completion_prompt_manager_header span,
+body.op-studio-active.op-theme-day #completion_prompt_manager .completion_prompt_manager_header_advanced span,
+body.op-studio-active.op-theme-day #completion_prompt_manager #completion_prompt_manager_list li.completion_prompt_manager_prompt span span span {
+    filter: none !important;
+    color: #5b534b !important;
+    opacity: 0.92 !important;
+}
+
+/* Enabled prompt rows: crisp espresso ink on elevated cream */
+body.op-studio-active.op-theme-day #completion_prompt_manager #completion_prompt_manager_list li.completion_prompt_manager_prompt {
+    background: rgba(255, 253, 249, 0.85) !important;
+    border: 1px solid rgba(38, 32, 26, 0.16) !important;
+    border-radius: 2px !important;
+}
+
+body.op-studio-active.op-theme-day #completion_prompt_manager #completion_prompt_manager_list .completion_prompt_manager_prompt .completion_prompt_manager_prompt_name,
+body.op-studio-active.op-theme-day #completion_prompt_manager #completion_prompt_manager_list .completion_prompt_manager_prompt .completion_prompt_manager_prompt_name .prompt-manager-inspect-action {
+    color: #1c1a18 !important;
+}
+
+body.op-studio-active.op-theme-day #completion_prompt_manager #completion_prompt_manager_list .completion_prompt_manager_prompt .completion_prompt_manager_prompt_name .fa-solid {
+    color: #7c7268 !important;
+}
+
+/* Disabled prompt rows: clearly legible warm muted taupe (WCAG AA on cream!) */
+body.op-studio-active.op-theme-day #completion_prompt_manager #completion_prompt_manager_list li.completion_prompt_manager_prompt.completion_prompt_manager_prompt_disabled {
+    background: rgba(38, 32, 26, 0.035) !important;
+    border: 1px solid rgba(38, 32, 26, 0.11) !important;
+}
+
+body.op-studio-active.op-theme-day #completion_prompt_manager #completion_prompt_manager_list .completion_prompt_manager_prompt_disabled .completion_prompt_manager_prompt_name,
+body.op-studio-active.op-theme-day #completion_prompt_manager #completion_prompt_manager_list .completion_prompt_manager_prompt_disabled .completion_prompt_manager_prompt_name .prompt-manager-inspect-action,
+body.op-studio-active.op-theme-day #completion_prompt_manager #completion_prompt_manager_list .completion_prompt_manager_prompt_disabled .prompt_manager_prompt_tokens {
+    color: #72695f !important;
+    opacity: 1 !important;
+}
+
+body.op-studio-active.op-theme-day #completion_prompt_manager #completion_prompt_manager_list .completion_prompt_manager_prompt_disabled .completion_prompt_manager_prompt_name .fa-solid {
+    color: #8c8277 !important;
+}
+
+body.op-studio-active.op-theme-day #completion_prompt_manager #completion_prompt_manager_list .completion_prompt_manager_prompt:not(.completion_prompt_manager_prompt_disabled) .prompt-manager-toggle-action {
+    color: #c96442 !important;
+}
+
+/* Also ensure third-party preset manager extensions inherit crisp dark ink in Day mode */
+body.op-studio-active.op-theme-day #left-nav-panel .fa-solid,
+body.op-studio-active.op-theme-day #left-nav-panel .fa-regular,
+body.op-studio-active.op-theme-day #left-nav-panel .right_menu_button,
+body.op-studio-active.op-theme-day #left-nav-panel .drag-handle {
+    color: #5b534b;
+    filter: none;
+}
+
+body.op-studio-active.op-theme-day #left-nav-panel [style*="color: white"],
+body.op-studio-active.op-theme-day #left-nav-panel [style*="color:#fff"],
+body.op-studio-active.op-theme-day #left-nav-panel [style*="color: #fff"],
+body.op-studio-active.op-theme-day #left-nav-panel [style*="rgba(255, 255, 255"] {
+    color: #6b6258 !important;
+}
+
+body.op-studio-active #toast-container > div {
+    background-color: var(--op-surface-strong) !important;
+    border: 1px solid var(--op-hairline-mid) !important;
+    border-left: 3px solid var(--op-accent-primary) !important;
+    border-radius: 2px !important;
+    color: var(--op-text-bright) !important;
+}
+
+body.op-studio-active #toast-container > .toast-error { border-left-color: var(--op-danger) !important; }
+body.op-studio-active #toast-container > .toast-warning { border-left-color: var(--op-gold) !important; }
+body.op-studio-active #toast-container > .toast-success { border-left-color: var(--op-ok) !important; }
+
+/* Backdrop Dimmer Managed by Companion Extension Behind Open Modals
+   Must remain below #top-settings-holder (3010) so #right-nav-panel sits razor-sharp above it! */
+body.op-studio-active #op-gallery-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 3004;
+    background: rgba(3, 4, 8, 0.56);
+    backdrop-filter: blur(5px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 240ms ease;
+}
+
+body.op-studio-active.op-theme-day #op-gallery-backdrop {
+    background: rgba(38, 30, 22, 0.24);
+}
+
+body.op-studio-active #op-gallery-backdrop.op-visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* ==========================================================================
+   8. REQ #7: Refined Mobile & Tablet Experience (<= 1000px & <= 600px)
+   ========================================================================== */
+
+@media screen and (max-width: 1000px) {
+
+    /* Hide desktop docked portrait on phones/tablets to preserve reading space */
+    body.op-studio-active #op-auto-portrait,
+body.op-studio-active #op-portrait-restore {
+        display: none !important;
+    }
+
+    body.op-studio-active #top-bar {
+        background: var(--op-surface-strong) !important;
+        border-bottom: 1px solid var(--op-hairline) !important;
+        box-shadow: none !important;
+    }
+
+    body.op-studio-active #top-settings-holder {
+        background: var(--op-surface-strong) !important;
+        border-bottom: 1px solid var(--op-hairline);
+        padding: 0 4px !important;
+        gap: 2px;
+        overflow-x: auto;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    body.op-studio-active #top-settings-holder .drawer-icon {
+        font-size: 16px !important;
+        width: 32px !important;
+        height: 36px !important;
+        color: var(--op-text-muted) !important;
+        opacity: 0.85 !important;
+    }
+
+    body.op-studio-active #top-settings-holder .drawer-icon.openIcon {
+        color: var(--op-accent-primary) !important;
+        opacity: 1 !important;
+    }
+
+    body.op-studio-active #op-rail-extras {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 2px;
+        margin-left: 4px;
+        padding-left: 6px;
+        border-left: 1px solid var(--op-hairline);
+    }
+
+    body.op-studio-active #op-rail-extras .op-rail-btn {
+        width: 34px;
+        height: 34px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: transparent;
+        border: none;
+        color: var(--op-text-muted);
+        font-size: 15px;
+    }
+
+    body.op-studio-active #chat {
+        padding: 14px 12px 18px 12px !important;
+        border-left: none !important;
+        border-right: none !important;
+        border-radius: 0 !important;
+    }
+
+    body.op-studio-active .welcomePanel .welcomeHeader {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    body.op-studio-active .welcomePanel .welcomeShortcuts {
+        flex-wrap: wrap;
+        justify-content: flex-start;
+    }
+
+    body.op-studio-active .welcomePanel .welcomeShortcuts .menu_button {
+        white-space: nowrap !important;
+        padding: 4px 8px !important;
+    }
+
+    /* Mobile Infinite Lobby Gallery: Hero on top + Crisp 2-Column Infinite Cards below! */
+    body.op-studio-active .welcomeRecent .recentChatList {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        grid-auto-rows: auto !important;
+        gap: 11px !important;
+        padding-bottom: 16px;
+    }
+
+    body.op-studio-active .welcomeRecent .recentChatList .recentChat {
+        grid-column: span 1 !important;
+        grid-row: auto !important;
+        aspect-ratio: 3 / 4;
+        min-height: 196px !important;
+        padding: 13px 13px !important;
+    }
+
+    body.op-studio-active .welcomeRecent .recentChatList .recentChat:nth-of-type(1) {
+        grid-column: 1 / -1 !important;
+        aspect-ratio: 16 / 10;
+        min-height: 224px !important;
+        padding: 18px 18px !important;
+    }
+
+    body.op-studio-active .welcomeRecent .recentChatList .recentChat:nth-of-type(2),
+body.op-studio-active .welcomeRecent .recentChatList .recentChat:nth-of-type(3) {
+        grid-column: span 1 !important;
+    }
+
+    body.op-studio-active .welcomeRecent .recentChatList .recentChat .chatNameContainer .characterName {
+        font-size: 18px !important;
+    }
+
+    body.op-studio-active .welcomeRecent .recentChatList .recentChat:nth-of-type(1) .characterName {
+        font-size: 26px !important;
+    }
+
+    /* Mobile Borderless Character Gallery: Smooth 2-Column Fullscreen Overlay */
+    body.op-studio-active #right-nav-panel {
+        padding: 14px 14px 20px 14px !important;
+        background: var(--op-surface-strong) !important;
+        border-radius: 0 !important;
+    }
+
+    body.op-studio-active #rm_print_characters_block,
+body.op-studio-active.charListGrid #rm_print_characters_block {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 12px !important;
+        padding: 6px 2px 24px 2px !important;
+    }
+
+    body.op-studio-active #rm_print_characters_block .character_select,
+body.op-studio-active #rm_print_characters_block .group_select {
+        min-height: 188px !important;
+        padding: 12px 12px !important;
+    }
+
+    /* Mobile AI Message: Compact Avatar-on-Top Header -> 100% Full-Width Prose & Status Cards! */
+    body.op-studio-active #chat .mes[is_user="false"]:not([is_system="true"]) {
+        flex-direction: column !important;
+        gap: 0 !important;
+        padding: 10px 2px 12px 2px !important;
+    }
+
+    body.op-studio-active #chat .mes[is_user="false"]:not([is_system="true"]) .mesAvatarWrapper {
+        width: 100% !important;
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        gap: 8px !important;
+        padding: 0 0 0 11px !important;
+        margin-bottom: -30px !important;
+        position: relative;
+        z-index: 2;
+        pointer-events: none;
+    }
+
+    body.op-studio-active #chat .mes[is_user="false"]:not([is_system="true"]) .mesAvatarWrapper .avatar {
+        width: 28px !important;
+        height: 28px !important;
+        border-radius: 2px !important;
+        pointer-events: auto;
+        flex-shrink: 0;
+    }
+
+    body.op-studio-active #chat .mes[is_user="false"]:not([is_system="true"]) .mesAvatarWrapper .mesIDDisplay,
+body.op-studio-active #chat .mes[is_user="false"]:not([is_system="true"]) .mesAvatarWrapper .mes_timer,
+body.op-studio-active #chat .mes[is_user="false"]:not([is_system="true"]) .mesAvatarWrapper .tokenCounterDisplay {
+        display: none;
+    }
+
+    body.op-studio-active #chat .mes[is_user="false"]:not([is_system="true"]) .mes_block {
+        width: 100% !important;
+        padding: 0 2px 4px 11px !important;
+        margin: 0 !important;
+    }
+
+    body.op-studio-active #chat .mes[is_user="false"]:not([is_system="true"]) .mes_block .ch_name {
+        min-height: 30px;
+        padding-left: 38px !important;
+        align-items: center !important;
+        margin-bottom: 10px !important;
+    }
+
+    body.op-studio-active.hideChatAvatars #chat .mes[is_user="false"]:not([is_system="true"]) .mesAvatarWrapper {
+        margin-bottom: 0 !important;
+    }
+
+    body.op-studio-active.hideChatAvatars #chat .mes[is_user="false"]:not([is_system="true"]) .mes_block .ch_name {
+        padding-left: 0 !important;
+    }
+
+    body.op-studio-active #chat .mes[is_user="false"]:not([is_system="true"]) .mes_text {
+        padding: 0 !important;
+        width: 100% !important;
+    }
+
+    body.op-studio-active #chat .mes[is_user="true"] {
+        gap: 10px !important;
+    }
+
+    body.op-studio-active #chat .mes[is_user="true"] .mesAvatarWrapper {
+        width: 48px;
+    }
+
+    body.op-studio-active #chat .mes[is_user="true"] .mesAvatarWrapper .avatar {
+        width: 48px !important;
+        height: 48px !important;
+    }
+
+    body.op-studio-active #chat .mes[is_user="true"] .mes_block {
+        min-width: 0;
+        max-width: calc(100% - 62px);
+        padding: 12px 14px 14px 14px !important;
+    }
+
+    /* Safe Area & Touch-Friendly Bottom Input Bar */
+    body.op-studio-active #form_sheld {
+        margin-top: 6px !important;
+        padding-bottom: max(6px, env(safe-area-inset-bottom)) !important;
+        padding-left: max(4px, env(safe-area-inset-left)) !important;
+        padding-right: max(4px, env(safe-area-inset-right)) !important;
+    }
+
+    body.op-studio-active #leftSendForm > div,
+body.op-studio-active #rightSendForm > div {
+        min-width: 40px !important;
+        min-height: 40px !important;
+    }
+
+}
+
+/* Always reveal hover-dependent actions on touch devices */
+@media (hover: none) {
+
+    body.op-studio-active .welcomeRecent .recentChatList .recentChat .chatActions,
+body.op-studio-active #chat .mes .mes_buttons,
+body.op-studio-active .zoomed_avatar .panelControlBar,
+body.op-studio-active #op-auto-portrait .op-portrait-close {
+        opacity: 0.92 !important;
+    }
+
+}
+
+/* ==========================================================================
+   9. Accessibility & Low-Performance Mode Compliance (No Blur / Reduced Motion)
+   ========================================================================== */
+
+body.op-studio-active.no-blur #chat,
+body.op-studio-active.no-blur #right-nav-panel,
+body.op-studio-active.no-blur #send_form,
+body.op-studio-active.no-blur .drawer-content,
+body.op-studio-active.no-blur #options,
+body.op-studio-active.no-blur #extensionsMenu,
+body.op-studio-active.no-blur .popup {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: var(--op-surface-strong) !important;
+}
+
+body.op-studio-active.reduced-motion *,
+body.op-studio-active.reduced-motion *::before,
+body.op-studio-active.reduced-motion *::after {
+    animation: none !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    body.op-studio-active *,
+body.op-studio-active *::before,
+body.op-studio-active *::after {
+        animation-duration: 1ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 1ms !important;
+    }
+
+}
+
+/* ==========================================================================
+   Extension Widget Helpers (Scoped to Studio Controls)
+   ========================================================================== */
+
+#op-rail-extras .op-rail-btn svg {
+    width: 17px;
+    height: 17px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    display: block;
+}
+
+#op-auto-portrait[hidden],
+#op-portrait-restore[hidden] {
+    display: none !important;
+}
+
+.op-infinite-btn {
+    cursor: pointer;
+}

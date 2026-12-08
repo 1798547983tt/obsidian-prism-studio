@@ -1,0 +1,17 @@
+{
+    "display_name": "Obsidian Prism Studio (Dual Theme)",
+    "loading_order": 100,
+    "js": "index.js",
+    "css": "style.css",
+    "author": "1798547983tt",
+    "version": "2.1.0",
+    "homePage": "https://github.com/1798547983tt/obsidian-prism-studio",
+    "minimum_client_version": "1.17.0",
+    "auto_update": false,
+    "hooks": {
+        "activate": "onActivate",
+        "enable": "onEnable",
+        "disable": "onDisable",
+        "clean": "onClean"
+    }
+}
