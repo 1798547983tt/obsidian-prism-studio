@@ -970,15 +970,27 @@ body.op-studio-active .welcomePanel .welcomeShortcuts .welcomeShortcutsSeparator
     color: var(--op-hairline-mid);
 }
 
-/* REQ #1: Infinite Bento Grid — Card 1 Hero (2 cols × 2 rows on 4-col grid OR 1.15fr/1fr)
-   + Cards 2..3 stacked beside Hero + Cards 4..∞ flowing cleanly below! */
+/* REQ #1 & #2: Proportional 2:3-Friendly Editorial Bento Gallery
+   Avoids stretching vertical 2:3 character cards into wide 2.7:1 strips!
+   - Hero Card 1: Left column (~360x556, exact 2:3 portrait -> 1:1 native pixel sharpness!)
+   - Cards 2..7 : 2 rows x 3 balanced portrait/editorial cards (~290x270 -> downscaled supersampled sharpness!)
+   - Cards 8..∞ : Infinite 4-column scrollable gallery below! */
 body.op-studio-active .welcomeRecent .recentChatList {
     display: grid !important;
-    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
-    grid-auto-rows: 224px;
+    grid-template-columns: minmax(290px, 1.24fr) repeat(3, minmax(0, 1fr)) !important;
+    grid-auto-rows: 270px;
     gap: 16px !important;
     width: 100%;
     padding-bottom: 24px;
+}
+
+@media screen and (max-width: 1280px) and (min-width: 1001px) {
+
+    body.op-studio-active .welcomeRecent .recentChatList {
+        grid-template-columns: minmax(280px, 1.2fr) repeat(2, minmax(0, 1fr)) !important;
+        grid-auto-rows: 256px;
+    }
+
 }
 
 /* Automatically unhide ALL recent chats beyond ST's default collapsed 3! */
@@ -1001,18 +1013,14 @@ body.op-studio-active .welcomePanel .recentChatList .noRecentChat {
     font-family: var(--op-font-editorial);
 }
 
-/* Bento Proportions:
-   Card 1 (Hero): Left 3 cols × 2 rows (~proportional tall portrait/editorial stage)
-   Card 2 & 3   : Right 3 cols × 1 row each
-   Card 4..∞    : 3-column infinite gallery rows (each spans 2 of 6 cols!) */
 body.op-studio-active .welcomeRecent .recentChatList .recentChat {
-    grid-column: span 2;
+    grid-column: span 1;
     position: relative;
     display: flex !important;
     flex-direction: column !important;
     justify-content: flex-end !important;
     align-items: stretch !important;
-    padding: 20px 22px !important;
+    padding: 18px 18px !important;
     border-radius: 2px !important;
     border: none !important;
     background: var(--op-card-bg) !important;
@@ -1023,15 +1031,11 @@ body.op-studio-active .welcomeRecent .recentChatList .recentChat {
     transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 280ms ease;
 }
 
+/* Featured Hero Card 1: Exact Tall 2:3 Portrait Proportions (1 col x 2 rows) */
 body.op-studio-active .welcomeRecent .recentChatList .recentChat:nth-of-type(1) {
-    grid-column: span 3;
+    grid-column: span 1;
     grid-row: span 2;
-    padding: 26px 28px !important;
-}
-
-body.op-studio-active .welcomeRecent .recentChatList .recentChat:nth-of-type(2),
-body.op-studio-active .welcomeRecent .recentChatList .recentChat:nth-of-type(3) {
-    grid-column: span 3;
+    padding: 24px 24px !important;
 }
 
 /* Subtle Hairline Rim Only in Night; Pure Warm Paper Elevation in Day */
@@ -1087,7 +1091,7 @@ body.op-studio-active.op-theme-day .welcomeRecent .recentChatList .recentChat:nt
     background: linear-gradient(90deg, #c96442 0%, #d97757 60%, #e5b77b 100%);
 }
 
-/* REQ #2: Proportional Full-Bleed Crisp Artwork (No Stretching, Clean Focal Point) */
+/* REQ #2: Proportional Full-Bleed Crisp Artwork (Optical Contrast + Smart Landscape/Low-Res Guard) */
 body.op-studio-active .welcomeRecent .recentChatList .recentChat .avatar {
     position: absolute !important;
     inset: 0 !important;
@@ -1102,23 +1106,50 @@ body.op-studio-active .welcomeRecent .recentChatList .recentChat .avatar {
     z-index: 0;
     pointer-events: none;
     overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 body.op-studio-active .welcomeRecent .recentChatList .recentChat .avatar img {
     width: 100% !important;
     height: 100% !important;
     object-fit: cover !important;
-    object-position: center 18% !important;
+    object-position: center 15% !important;
     border: none !important;
     border-radius: 0 !important;
-    filter: brightness(0.88) contrast(1.04);
-    transition: transform 560ms cubic-bezier(0.22, 1, 0.36, 1), filter 300ms ease;
+    filter: brightness(0.92) contrast(1.05) saturate(1.03);
+    transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1), filter 280ms ease;
     will-change: transform;
 }
 
+body.op-studio-active .welcomeRecent .recentChatList .recentChat[data-op-orient="landscape"] .avatar img {
+    object-position: center center !important;
+}
+
+/* Low-res fallback guard (< 260px source): prevent ugly pixelated over-stretching! */
+body.op-studio-active .welcomeRecent .recentChatList .recentChat[data-op-lowres="1"] .avatar {
+    background: radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.08), rgba(6, 7, 12, 0.94));
+}
+
+body.op-studio-active .welcomeRecent .recentChatList .recentChat[data-op-lowres="1"] .avatar img {
+    width: auto !important;
+    height: auto !important;
+    max-width: 82% !important;
+    max-height: 72% !important;
+    object-fit: contain !important;
+    transform: translateY(-10%);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+}
+
 body.op-studio-active .welcomeRecent .recentChatList .recentChat:hover .avatar img {
-    transform: scale(1.04);
-    filter: brightness(0.96) contrast(1.06);
+    transform: scale(1.035);
+    filter: brightness(0.98) contrast(1.06) saturate(1.05);
+}
+
+body.op-studio-active .welcomeRecent .recentChatList .recentChat[data-op-lowres="1"]:hover .avatar img {
+    transform: translateY(-10%) scale(1.03);
 }
 
 /* Scrim Over Artwork (Always Dark-Bottom Scrim so White Editorial Titles Have >8:1 Contrast!) */

@@ -71,52 +71,148 @@ function writePref(key, value) {
 }
 
 /* ==========================================================================
-   1. HD Original Image Upgrader (Eliminates Blurry ST Thumbnails)
+   1. HD Original Image Upgrader (Multi-Source Probe + Subpath-Safe + Low-Res Guard)
    ========================================================================== */
 
-function resolveHdAvatarUrl(src) {
-    if (!src || !src.includes('/thumbnail')) return null;
-    try {
-        const parsed = new URL(src, location.origin);
-        if (!parsed.pathname.endsWith('/thumbnail')) return null;
-        const type = parsed.searchParams.get('type');
-        const file = parsed.searchParams.get('file');
-        if (!file || file === 'none' || file.includes('..') || file.includes('/') || file.includes('\\')) {
-            return null;
-        }
-        if (type === 'avatar') {
-            return `/characters/${encodeURIComponent(file)}`;
-        }
-        if (type === 'persona') {
-            return `/User%20Avatars/${encodeURIComponent(file)}`;
-        }
-    } catch {
-        return null;
+function extractAvatarInfo(img) {
+    const rawSrc = img.getAttribute('src') || '';
+    const card = img.closest('.recentChat, .character_select, .mes');
+
+    // Source 1: Direct data-avatar attribute on .recentChat (exact filename on disk!)
+    const dataAvatar = card?.getAttribute('data-avatar');
+    if (dataAvatar && dataAvatar !== 'none' && !dataAvatar.includes('..')) {
+        return { type: 'avatar', file: dataAvatar };
     }
+
+    // Source 2: Character gallery chid -> SillyTavern.getContext().characters[chid]
+    const chid = card?.getAttribute('chid');
+    if (chid !== null && chid !== undefined && chid !== '') {
+        const ctx = getContextSafe();
+        const ch = ctx?.characters?.[Number(chid)];
+        if (ch?.avatar && ch.avatar !== 'none') {
+            return { type: 'avatar', file: ch.avatar };
+        }
+    }
+
+    // Source 3: Parse any /thumbnail? or thumbnail? URL
+    if (rawSrc && /(?:^|\/)thumbnail\?/i.test(rawSrc)) {
+        try {
+            const parsed = new URL(rawSrc, document.baseURI);
+            const type = parsed.searchParams.get('type');
+            const file = parsed.searchParams.get('file');
+            if (file && file !== 'none' && !file.includes('..') && !file.includes('/') && !file.includes('\\')) {
+                if (type === 'avatar' || type === 'persona') {
+                    return { type, file };
+                }
+            }
+        } catch {
+            // Fall through
+        }
+    }
+
+    // Source 4: Fallback lookup by displayed character name on .recentChat
+    if (card?.classList.contains('recentChat')) {
+        const charName = card.querySelector('.characterName')?.textContent?.trim();
+        const ctx = getContextSafe();
+        if (charName && Array.isArray(ctx?.characters)) {
+            const match = ctx.characters.find((c) => c?.name === charName && c.avatar && c.avatar !== 'none');
+            if (match) return { type: 'avatar', file: match.avatar };
+        }
+    }
+
     return null;
+}
+
+function buildHdCandidates(type, file) {
+    const encoded = encodeURIComponent(file);
+    const baseFolder = type === 'persona' ? 'User%20Avatars' : 'characters';
+    const candidates = [];
+    try {
+        candidates.push(new URL(`${baseFolder}/${encoded}`, document.baseURI).href);
+    } catch {
+        // Ignore
+    }
+    candidates.push(`/${baseFolder}/${encoded}`);
+    if (encoded !== file) {
+        candidates.push(`${baseFolder}/${file}`);
+    }
+    return [...new Set(candidates)];
+}
+
+function applyImageOrientationMeta(img) {
+    const nw = img.naturalWidth || 0;
+    const nh = img.naturalHeight || 0;
+    if (!nw || !nh) return;
+    img.dataset.opRes = `${nw}x${nh}`;
+    const card = img.closest('.recentChat, .character_select');
+    if (!card) return;
+    const ratio = nw / nh;
+    card.dataset.opOrient = ratio > 1.18 ? 'landscape' : 'portrait';
+    // Guard genuinely tiny source PNGs (< 260px wide) so they render crisply framed instead of stretched soup
+    if (nw < 260) {
+        card.dataset.opLowres = '1';
+    } else {
+        delete card.dataset.opLowres;
+    }
+}
+
+function probeAndSwapHd(img, candidates, idx = 0) {
+    if (idx >= candidates.length) {
+        img.dataset.opHd = 'fallback';
+        applyImageOrientationMeta(img);
+        return;
+    }
+    const url = candidates[idx];
+    const probe = new Image();
+    probe.decoding = 'async';
+    probe.onload = () => {
+        if (!img.isConnected) return;
+        // Prefer loaded original whenever it is larger than current or current is a thumbnail
+        const curSrc = img.getAttribute('src') || '';
+        const isThumb = /(?:^|\/)thumbnail\?/i.test(curSrc);
+        if (probe.naturalWidth > (img.naturalWidth || 0) || isThumb) {
+            img.dataset.opHd = 'done';
+            img.dataset.opHdUrl = url;
+            img.src = url;
+            img.dataset.opRes = `${probe.naturalWidth}x${probe.naturalHeight}`;
+            const card = img.closest('.recentChat, .character_select');
+            if (card) {
+                card.dataset.opOrient = probe.naturalWidth / (probe.naturalHeight || 1) > 1.18 ? 'landscape' : 'portrait';
+                if (probe.naturalWidth < 260) card.dataset.opLowres = '1';
+                else delete card.dataset.opLowres;
+            }
+        } else {
+            img.dataset.opHd = 'done';
+            applyImageOrientationMeta(img);
+        }
+    };
+    probe.onerror = () => probeAndSwapHd(img, candidates, idx + 1);
+    probe.src = url;
 }
 
 function upgradeImageNode(img) {
     if (!(img instanceof HTMLImageElement)) return;
-    if (img.dataset.opHd === '1' || img.dataset.opHd === 'fallback') return;
     const rawSrc = img.getAttribute('src') || '';
-    const hdUrl = resolveHdAvatarUrl(rawSrc);
-    if (!hdUrl) return;
+    // Re-check if ST reset src back to a thumbnail? URL
+    if (img.dataset.opHd === 'done' && !/(?:^|\/)thumbnail\?/i.test(rawSrc)) {
+        if (!img.dataset.opRes && img.complete && img.naturalWidth) applyImageOrientationMeta(img);
+        return;
+    }
+    if (img.dataset.opHd === 'pending' || img.dataset.opHd === 'fallback') return;
+
+    const info = extractAvatarInfo(img);
+    if (!info) {
+        if (img.complete && img.naturalWidth) applyImageOrientationMeta(img);
+        return;
+    }
+
+    const candidates = buildHdCandidates(info.type, info.file);
+    if (candidates.length === 0) return;
 
     img.dataset.opThumb = rawSrc;
-    img.dataset.opHd = '1';
+    img.dataset.opHd = 'pending';
     img.decoding = 'async';
-    img.addEventListener(
-        'error',
-        () => {
-            if (img.dataset.opThumb && img.dataset.opHd === '1') {
-                img.dataset.opHd = 'fallback';
-                img.src = img.dataset.opThumb;
-            }
-        },
-        { once: true }
-    );
-    img.src = hdUrl;
+    probeAndSwapHd(img, candidates, 0);
 }
 
 function upgradeHdImagesInScope(root = document) {
@@ -134,7 +230,7 @@ function cleanExcerptText(raw) {
     if (!raw) return '';
     return raw
         .replace(/<(thinking|thought|status|summary|details|style|script)\b[^>]*>[\s\S]*?<\/\1>/gi, ' ')
-        .replace(/<\/?[a-zA-Z_][\w:-]*(?:\s+[^>]*)?>/g, ' ')
+        .replace(/<\/?[a-zA-Z_][^>\n]{0,80}>/g, ' ')
         .replace(/\s+/g, ' ')
         .trim();
 }
@@ -249,7 +345,7 @@ function resolveActiveCharacterInfo() {
             return {
                 name: ch.name || 'CHARACTER',
                 subtitle: `01 // ${subtitle}`,
-                hdSrc: `/characters/${encodeURIComponent(ch.avatar)}`,
+                hdSrc: buildHdCandidates('avatar', ch.avatar)[0],
                 fallbackSrc: `/thumbnail?type=avatar&file=${encodeURIComponent(ch.avatar)}`,
             };
         }
@@ -263,7 +359,8 @@ function resolveActiveCharacterInfo() {
     const name = lastBot.getAttribute('ch_name') || lastBot.querySelector('.name_text')?.textContent?.trim();
     if (!img || !name) return null;
     const src = img.getAttribute('src') || '';
-    const hdSrc = resolveHdAvatarUrl(src) || src;
+    const info = extractAvatarInfo(img);
+    const hdSrc = info ? buildHdCandidates(info.type, info.file)[0] : src;
     return {
         name,
         subtitle: '01 // CHARACTER PORTRAIT',
@@ -604,11 +701,11 @@ function initRuntime() {
     ensureGalleryBackdrop();
     scheduleRefresh();
 
-    // Observe chat & character panel mutations for live HD upgrades & portrait sync
+    // Observe chat & character panel mutations (including src resets) for live HD upgrades
     const chatEl = document.getElementById('chat');
     if (chatEl) {
         const chatObs = new MutationObserver(() => scheduleRefresh());
-        chatObs.observe(chatEl, { childList: true, subtree: true });
+        chatObs.observe(chatEl, { childList: true, subtree: true, attributes: true, attributeFilter: ['src'] });
         state.observers.push(chatObs);
     }
 
