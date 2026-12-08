@@ -1,12 +1,12 @@
 /**
- * Obsidian Prism Studio — All-in-One SillyTavern UI Theme & Studio Extension (v2.3.0)
+ * Obsidian Prism Studio — All-in-One SillyTavern UI Theme & Studio Extension (v2.3.1)
  *
  * Self-contained single-URL extension (no separate Theme JSON import required):
  *  0. Built-in Dual Themes: Obsidian Prism (Night) + Ivory Vellum (Day), cleanly scoped to body.op-studio-active
  *  1. Viewport-Lazy HD Original Image Upgrader (IntersectionObserver + Concurrency Cap + Cache)
  *  2. Auto-Opened Left HD Character Portrait on entering chats (O(1) body.op-has-portrait state class)
  *  3. Infinite Recent Chats expansion + XML/tag noise stripping (O(1) body.op-is-lobby state class)
- *  4. Left-Rail One-Click Day/Night (Obsidian Prism <-> Ivory Vellum) switcher
+ *  4. Left-Rail One-Click Day/Night (Obsidian Prism <-> Ivory Vellum) switcher + WCAG Day-Mode Auto-Contrast Guard
  *  5. Zero-Reflow Adaptive Winter Snowfall micro-canvas inside #send_form (auto-pauses on scroll & generation)
  *  6. Backdrop click & Escape key dismissal for the Borderless Character Gallery Modal
  */
@@ -37,6 +37,7 @@ const state = {
     observers: [],
     cleanups: [],
     imageObserver: null,
+    contrastObserver: null,
     snowResizeObserver: null,
     probeQueue: [],
     activeProbes: 0,
@@ -48,6 +49,7 @@ const state = {
     isGenerating: false,
     scrollResumeTimer: 0,
     refreshTimer: 0,
+    contrastTimer: 0,
     pendingFlags: { welcome: false, portrait: false, gallery: false, images: false },
 };
 
@@ -552,6 +554,277 @@ function applyThemeMode(isDay) {
         btn.title = state.dayMode ? '切换夜间模式 · Obsidian Prism (黑曜石棱镜)' : '切换日间模式 · Ivory Vellum (象牙暖笺)';
         btn.classList.toggle('op-active', state.dayMode);
     }
+    if (state.dayMode) {
+        // Wait one frame so Day Mode CSS custom properties settle before reading computed contrast
+        requestAnimationFrame(() => scheduleDayContrastScan(false));
+    }
+}
+
+/* ==========================================================================
+   4B. Day Mode WCAG Auto-Contrast Guard for Third-Party Rolecard HTML
+       Fixes dark-on-dark badges/boxes AND light-on-cream text automatically.
+       Runs ONLY in Day Mode, NEVER during AI streaming, viewport-lazy!
+   ========================================================================== */
+
+const CONTRAST_SKIP_TAGS = new Set([
+    'SCRIPT', 'STYLE', 'SVG', 'CANVAS', 'IMG', 'VIDEO', 'AUDIO', 'IFRAME', 'HR', 'BR', 'PRE', 'CODE',
+]);
+const DAY_BOT_BG = { r: 251, g: 249, b: 244, a: 1 };
+const DAY_USER_BG = { r: 241, g: 236, b: 226, a: 1 };
+const MAX_CONTRAST_NODES_PER_MES = 450;
+
+function parseCssColor(str) {
+    if (!str || str === 'transparent' || str === 'none') return null;
+    // Standard rgb(r, g, b) / rgba(r, g, b, a) / CSS4 rgb(r g b / a)
+    let m = str.match(/^rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)(?:\s*[,/]\s*([\d.]+)(%?))?\s*\)$/i);
+    if (m) {
+        let a = m[4] !== undefined ? parseFloat(m[4]) : 1;
+        if (m[5] === '%') a /= 100;
+        return { r: parseFloat(m[1]), g: parseFloat(m[2]), b: parseFloat(m[3]), a: Math.max(0, Math.min(1, a)) };
+    }
+    // Modern color(srgb r g b / a)
+    m = str.match(/^color\(\s*srgb\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)(?:\s*\/\s*([\d.]+)(%?))?\s*\)$/i);
+    if (m) {
+        let a = m[4] !== undefined ? parseFloat(m[4]) : 1;
+        if (m[5] === '%') a /= 100;
+        return {
+            r: parseFloat(m[1]) * 255,
+            g: parseFloat(m[2]) * 255,
+            b: parseFloat(m[3]) * 255,
+            a: Math.max(0, Math.min(1, a)),
+        };
+    }
+    return null;
+}
+
+function blendOver(fg, bg) {
+    const a = fg.a;
+    if (a >= 0.999) return { r: fg.r, g: fg.g, b: fg.b, a: 1 };
+    if (a <= 0.001) return bg;
+    return {
+        r: fg.r * a + bg.r * (1 - a),
+        g: fg.g * a + bg.g * (1 - a),
+        b: fg.b * a + bg.b * (1 - a),
+        a: 1,
+    };
+}
+
+function resolveElementBg(cs, parentBg) {
+    let curBg = parentBg;
+    const solid = parseCssColor(cs.backgroundColor);
+    if (solid && solid.a > 0.04) {
+        curBg = blendOver(solid, parentBg);
+    }
+    // Also detect dark/light CSS gradients on badges, avatars, or custom cards
+    const bgImg = cs.backgroundImage;
+    if ((!solid || solid.a < 0.55) && bgImg && bgImg !== 'none' && bgImg.includes('gradient(')) {
+        const tokens = bgImg.match(/(?:rgba?\([^)]+\)|color\(\s*srgb[^)]+\))/gi);
+        if (tokens && tokens.length > 0) {
+            let sr = 0;
+            let sg = 0;
+            let sb = 0;
+            let count = 0;
+            for (let i = 0; i < tokens.length; i++) {
+                const c = parseCssColor(tokens[i]);
+                if (!c) continue;
+                const blended = blendOver(c, curBg);
+                sr += blended.r;
+                sg += blended.g;
+                sb += blended.b;
+                count++;
+            }
+            if (count > 0) {
+                curBg = { r: sr / count, g: sg / count, b: sb / count, a: 1 };
+            }
+        }
+    }
+    return curBg;
+}
+
+function toLinearChannel(v255) {
+    const c = v255 / 255;
+    return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+}
+
+function relLuminance({ r, g, b }) {
+    return 0.2126 * toLinearChannel(r) + 0.7152 * toLinearChannel(g) + 0.0722 * toLinearChannel(b);
+}
+
+function contrastRatio(l1, l2) {
+    const hi = Math.max(l1, l2);
+    const lo = Math.min(l1, l2);
+    return (hi + 0.05) / (lo + 0.05);
+}
+
+function rgbToHsl(r255, g255, b255) {
+    const r = r255 / 255;
+    const g = g255 / 255;
+    const b = b255 / 255;
+    const max = Math.max(r, g, b);
+    const min = Math.min(r, g, b);
+    const l = (max + min) / 2;
+    let h = 0;
+    let s = 0;
+    if (max !== min) {
+        const d = max - min;
+        s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+        if (max === r) h = ((g - b) / d + (g < b ? 6 : 0)) * 60;
+        else if (max === g) h = ((b - r) / d + 2) * 60;
+        else h = ((r - g) / d + 4) * 60;
+    }
+    return { h, s, l };
+}
+
+function hasDirectText(el) {
+    for (let n = el.firstChild; n; n = n.nextSibling) {
+        if (n.nodeType === 3 && n.nodeValue && /\S/.test(n.nodeValue)) return true;
+    }
+    return false;
+}
+
+function scanMessageDayContrast(mes, force = false) {
+    if (!state.dayMode || !(mes instanceof Element) || !mes.isConnected) return;
+    if (!force && mes.dataset.opDayScanned === '1') return;
+
+    const mesText = mes.querySelector('.mes_text');
+    if (!mesText) return;
+
+    // Fast-path exit for pure plain-paragraph narrative messages with zero custom HTML
+    if (!mesText.querySelector('div, span, table, section, article, aside, details, summary, mark, font, b, strong, em, i, small, label, button, [style], [class]')) {
+        mes.dataset.opDayScanned = '1';
+        return;
+    }
+
+    if (force) {
+        const prev = mesText.querySelectorAll('[data-op-day-fg]');
+        for (let i = 0; i < prev.length; i++) {
+            prev[i].removeAttribute('data-op-day-fg');
+            prev[i].style.removeProperty('--op-day-fg');
+        }
+    }
+
+    const baseBg = mes.getAttribute('is_user') === 'true' ? DAY_USER_BG : DAY_BOT_BG;
+    const fixes = [];
+    let visited = 0;
+
+    // Phase 1: Pure READ traversal (no interleaved DOM writes -> zero layout thrash!)
+    const walk = (el, parentBg) => {
+        if (visited >= MAX_CONTRAST_NODES_PER_MES) return;
+        if (CONTRAST_SKIP_TAGS.has(el.tagName)) return;
+        visited++;
+
+        const cs = getComputedStyle(el);
+        if (cs.display === 'none' || cs.visibility === 'hidden') return;
+        const opacity = parseFloat(cs.opacity);
+        if (opacity === 0) return;
+
+        const myBg = resolveElementBg(cs, parentBg);
+
+        if (
+            hasDirectText(el) &&
+            !el.hasAttribute('data-op-day-fg') &&
+            cs.webkitBackgroundClip !== 'text' &&
+            cs.backgroundClip !== 'text'
+        ) {
+            const fgRaw = parseCssColor(cs.color);
+            if (fgRaw && fgRaw.a > 0.02) {
+                const effFg = { r: fgRaw.r, g: fgRaw.g, b: fgRaw.b, a: fgRaw.a * (Number.isFinite(opacity) ? opacity : 1) };
+                const fgComp = blendOver(effFg, myBg);
+                const lBg = relLuminance(myBg);
+                const lFg = relLuminance(fgComp);
+                const cr = contrastRatio(lFg, lBg);
+
+                if (lBg < 0.28 && lFg < 0.48 && cr < 4.0) {
+                    // Dark box / dark avatar circle with unreadable dark text -> lift to crisp warm white!
+                    const hsl = rgbToHsl(fgRaw.r, fgRaw.g, fgRaw.b);
+                    if (hsl.s < 0.22) {
+                        fixes.push({ el, mode: 'light', custom: '' });
+                    } else {
+                        const sPct = Math.round(Math.min(0.85, Math.max(hsl.s, 0.45)) * 100);
+                        fixes.push({ el, mode: 'custom', custom: `hsl(${Math.round(hsl.h)}, ${sPct}%, 78%)` });
+                    }
+                } else if (lBg > 0.50 && lFg > 0.38 && cr < 3.8) {
+                    // Light cream canvas with unreadable faint grey/white or pastel text -> deepen!
+                    const hsl = rgbToHsl(fgRaw.r, fgRaw.g, fgRaw.b);
+                    if (hsl.s < 0.22) {
+                        fixes.push({ el, mode: lFg > 0.65 ? 'dark' : 'muted', custom: '' });
+                    } else {
+                        const sPct = Math.round(Math.min(0.78, Math.max(hsl.s, 0.42)) * 100);
+                        fixes.push({ el, mode: 'custom', custom: `hsl(${Math.round(hsl.h)}, ${sPct}%, 32%)` });
+                    }
+                }
+            }
+        }
+
+        const kids = el.children;
+        for (let i = 0; i < kids.length; i++) {
+            walk(kids[i], myBg);
+        }
+    };
+
+    const topKids = mesText.children;
+    for (let i = 0; i < topKids.length; i++) {
+        walk(topKids[i], baseBg);
+    }
+
+    // Phase 2: Batched WRITE pass
+    for (let i = 0; i < fixes.length; i++) {
+        const f = fixes[i];
+        f.el.setAttribute('data-op-day-fg', f.mode);
+        if (f.custom) f.el.style.setProperty('--op-day-fg', f.custom);
+    }
+    mes.dataset.opDayScanned = '1';
+}
+
+function ensureContrastObserver() {
+    if (state.contrastObserver || typeof IntersectionObserver === 'undefined') return state.contrastObserver;
+    state.contrastObserver = new IntersectionObserver(
+        (entries) => {
+            if (!state.dayMode || state.isGenerating) return;
+            for (let i = 0; i < entries.length; i++) {
+                const entry = entries[i];
+                if (!entry.isIntersecting) continue;
+                const mes = entry.target;
+                state.contrastObserver.unobserve(mes);
+                scanMessageDayContrast(mes, false);
+            }
+        },
+        { rootMargin: '240px 0px', threshold: 0.01 }
+    );
+    return state.contrastObserver;
+}
+
+function observeMessageForDayContrast(mes, immediate = false) {
+    if (!state.dayMode || !(mes instanceof Element)) return;
+    if (immediate) {
+        scanMessageDayContrast(mes, false);
+        return;
+    }
+    const co = ensureContrastObserver();
+    if (co) co.observe(mes);
+    else scanMessageDayContrast(mes, false);
+}
+
+function scheduleDayContrastScan(forceLast = false) {
+    if (!state.dayMode || state.isGenerating) return;
+    if (state.contrastTimer) clearTimeout(state.contrastTimer);
+    state.contrastTimer = setTimeout(() => {
+        state.contrastTimer = 0;
+        if (!state.dayMode || state.isGenerating) return;
+        const messages = document.querySelectorAll('#chat .mes');
+        const len = messages.length;
+        if (len === 0) return;
+        // Scan bottom-most 4 visible messages immediately; lazily observe older messages on scroll
+        const immediateStart = Math.max(0, len - 4);
+        for (let i = len - 1; i >= 0; i--) {
+            const mes = messages[i];
+            if (i >= immediateStart) {
+                scanMessageDayContrast(mes, forceLast && i === len - 1);
+            } else if (mes.dataset.opDayScanned !== '1') {
+                observeMessageForDayContrast(mes, false);
+            }
+        }
+    }, forceLast ? 160 : 40);
 }
 
 function applySnowMode(enabled, persist = true) {
@@ -844,6 +1117,17 @@ function handleChatMutations(records) {
             target instanceof Element &&
             target.closest('.mes_text, .mes_reasoning, .mes_buttons, .extraMesButtons, .mes_edit_buttons')
         ) {
+            // In Day Mode when idle (NOT streaming), catch deferred regex/helper custom HTML injections
+            if (state.dayMode && !state.isGenerating && rec.addedNodes.length > 0 && target.closest('.mes_text')) {
+                for (let k = 0; k < rec.addedNodes.length; k++) {
+                    if (rec.addedNodes[k].nodeType === 1) {
+                        const mes = target.closest('.mes');
+                        if (mes) delete mes.dataset.opDayScanned;
+                        scheduleDayContrastScan(false);
+                        break;
+                    }
+                }
+            }
             continue;
         }
 
@@ -863,6 +1147,9 @@ function handleChatMutations(records) {
                 needPortrait = true;
                 const av = node.querySelector('.avatar img');
                 if (av) newAvatarImgs.push(av);
+                if (state.dayMode && !state.isGenerating) {
+                    observeMessageForDayContrast(node, false);
+                }
             } else if (node.matches?.('.avatar img')) {
                 newAvatarImgs.push(node);
             } else if (node.classList.contains('avatar')) {
@@ -971,6 +1258,7 @@ function initRuntime() {
         bindEvent(et.CHAT_CHANGED, () => {
             state.currentPortraitSrc = '';
             scheduleRefresh({ welcome: true, portrait: true, gallery: false, images: true });
+            if (state.dayMode) scheduleDayContrastScan(false);
         });
         bindEvent(et.CHARACTER_EDITED, () => {
             state.currentPortraitSrc = '';
@@ -978,20 +1266,38 @@ function initRuntime() {
         });
         bindEvent(et.APP_READY, () => {
             scheduleRefresh({ welcome: true, portrait: true, gallery: true, images: true });
+            if (state.dayMode) scheduleDayContrastScan(false);
         });
         bindEvent(et.CHARACTER_MESSAGE_RENDERED, () => {
             if (!state.currentPortraitSrc) {
                 scheduleRefresh({ welcome: false, portrait: true, gallery: false, images: false });
             }
+            if (state.dayMode && !state.isGenerating) scheduleDayContrastScan(true);
+        });
+        const markMesDirtyAndScan = (mesId) => {
+            if (!state.dayMode) return;
+            if (mesId !== undefined && mesId !== null) {
+                const targetMes = document.querySelector(`#chat .mes[mesid="${mesId}"]`);
+                if (targetMes) delete targetMes.dataset.opDayScanned;
+            }
+            scheduleDayContrastScan(true);
+        };
+        bindEvent(et.USER_MESSAGE_RENDERED, markMesDirtyAndScan);
+        bindEvent(et.MESSAGE_EDITED, markMesDirtyAndScan);
+        bindEvent(et.MESSAGE_SWIPED, markMesDirtyAndScan);
+        bindEvent(et.MESSAGE_UPDATED, (mesId) => {
+            if (state.dayMode && !state.isGenerating) markMesDirtyAndScan(mesId);
         });
         bindEvent(et.GENERATION_STARTED, () => {
             state.isGenerating = true;
         });
         bindEvent(et.GENERATION_ENDED, () => {
             state.isGenerating = false;
+            if (state.dayMode) scheduleDayContrastScan(true);
         });
         bindEvent(et.GENERATION_STOPPED, () => {
             state.isGenerating = false;
+            if (state.dayMode) scheduleDayContrastScan(true);
         });
     }
 
@@ -1036,6 +1342,10 @@ export function destroy() {
         clearTimeout(state.scrollResumeTimer);
         state.scrollResumeTimer = 0;
     }
+    if (state.contrastTimer) {
+        clearTimeout(state.contrastTimer);
+        state.contrastTimer = 0;
+    }
     if (state.imageObserver) {
         try {
             state.imageObserver.disconnect();
@@ -1044,6 +1354,19 @@ export function destroy() {
         }
         state.imageObserver = null;
     }
+    if (state.contrastObserver) {
+        try {
+            state.contrastObserver.disconnect();
+        } catch {
+            // Ignore
+        }
+        state.contrastObserver = null;
+    }
+    document.querySelectorAll('#chat .mes[data-op-day-scanned]').forEach((m) => delete m.dataset.opDayScanned);
+    document.querySelectorAll('#chat .mes_text [data-op-day-fg]').forEach((el) => {
+        el.removeAttribute('data-op-day-fg');
+        el.style.removeProperty('--op-day-fg');
+    });
     if (state.snowResizeObserver) {
         try {
             state.snowResizeObserver.disconnect();
