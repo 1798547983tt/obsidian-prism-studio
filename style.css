@@ -19,8 +19,8 @@ body.op-studio-active {
     --SmartThemeShadowColor: rgba(0, 0, 0, 0.95);
     --SmartThemeBorderColor: rgba(255, 255, 255, 0.14);
     --shadowWidth: 0;
-    --blurStrength: 14;
-    --SmartThemeBlurStrength: 14px;
+    --blurStrength: 0;
+    --SmartThemeBlurStrength: 0px !important;
 
     --op-void: #050509;
     --op-obsidian: #090a10;
@@ -78,9 +78,9 @@ body.op-studio-active {
     --op-user-avatar-glow: 0 0 18px rgba(157, 92, 255, 0.44), 0 0 28px rgba(56, 232, 255, 0.22), 0 10px 26px rgba(0, 0, 0, 0.52);
     --op-input-prism: linear-gradient(90deg, transparent 2%, rgba(157, 92, 255, 0.48) 15%, #a855f7 29%, #e879f9 41%, #38e8ff 54%, #fbbf24 70%, rgba(255, 242, 206, 0.85) 82%, transparent 98%);
     --op-input-bloom: linear-gradient(90deg, transparent 0%, rgba(168, 85, 247, 0.46) 26%, rgba(56, 232, 255, 0.42) 52%, rgba(251, 191, 36, 0.34) 76%, transparent 100%);
-    --op-portrait-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 4px -4px 32px rgba(233, 185, 108, 0.24), -4px 6px 34px rgba(157, 92, 255, 0.16), 0 20px 50px rgba(0, 0, 0, 0.65);
-    --op-card-float-shadow: 0 14px 36px rgba(0, 0, 0, 0.54);
-    --op-card-hover-shadow: 0 22px 50px rgba(0, 0, 0, 0.72), 0 0 26px rgba(157, 92, 255, 0.24);
+    --op-portrait-shadow: 0 14px 34px rgba(0, 0, 0, 0.58), 0 0 0 1px rgba(255, 241, 207, 0.24);
+    --op-card-float-shadow: 0 8px 20px rgba(0, 0, 0, 0.42);
+    --op-card-hover-shadow: 0 14px 30px rgba(0, 0, 0, 0.62);
     --op-snow-color-a: rgba(255, 255, 255, 0.72);
     --op-snow-color-b: rgba(186, 236, 255, 0.55);
     --op-snow-color-c: rgba(255, 240, 204, 0.52);
@@ -170,9 +170,9 @@ body.op-studio-active.op-theme-day {
     --op-user-avatar-glow: 0 10px 26px rgba(44, 34, 24, 0.14);
     --op-input-prism: linear-gradient(90deg, transparent 4%, rgba(201, 100, 66, 0.28) 20%, #c96442 44%, #d97757 62%, #d4a36a 80%, transparent 96%);
     --op-input-bloom: linear-gradient(90deg, transparent 8%, rgba(201, 100, 66, 0.16) 45%, rgba(212, 163, 106, 0.14) 75%, transparent 94%);
-    --op-portrait-shadow: 0 18px 46px rgba(36, 28, 20, 0.16), 0 0 0 1px rgba(38, 32, 26, 0.10);
-    --op-card-float-shadow: 0 10px 30px rgba(42, 34, 24, 0.11);
-    --op-card-hover-shadow: 0 20px 44px rgba(42, 34, 24, 0.20);
+    --op-portrait-shadow: 0 12px 30px rgba(36, 28, 20, 0.14), 0 0 0 1px rgba(38, 32, 26, 0.10);
+    --op-card-float-shadow: 0 6px 18px rgba(42, 34, 24, 0.10);
+    --op-card-hover-shadow: 0 14px 28px rgba(42, 34, 24, 0.18);
     --op-snow-color-a: rgba(201, 100, 66, 0.26);
     --op-snow-color-b: rgba(180, 140, 92, 0.28);
     --op-snow-color-c: rgba(255, 255, 255, 0.85);
@@ -233,57 +233,58 @@ body.op-studio-active.op-theme-day #bg_custom {
     filter: sepia(0.35) brightness(1.15) saturate(0.45);
 }
 
-/* Night: Upper-Center Diagonal Prismatic Aurora Beam */
+/* Night: Upper-Center Diagonal Prismatic Aurora Beam (Localized 300px band, ZERO mask-image GPU pass!) */
 body.op-studio-active::before {
     content: "";
     position: fixed;
-    inset: 0;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 300px;
     pointer-events: none;
     z-index: 1;
+    contain: strict;
     background:
         linear-gradient(
-            154deg,
+            156deg,
             transparent 0%,
-            transparent 23.0%,
-            rgba(157, 92, 255, 0.14) 23.5%,
-            rgba(224, 86, 253, 0.50) 24.0%,
-            rgba(255, 242, 206, 0.88) 24.35%,
-            rgba(56, 232, 255, 0.60) 24.72%,
-            rgba(157, 92, 255, 0.13) 25.25%,
-            transparent 26.0%,
+            transparent 37%,
+            rgba(157, 92, 255, 0.14) 38.2%,
+            rgba(224, 86, 253, 0.46) 39.2%,
+            rgba(255, 242, 206, 0.84) 39.8%,
+            rgba(56, 232, 255, 0.56) 40.5%,
+            rgba(157, 92, 255, 0.12) 41.8%,
+            transparent 43.2%,
             transparent 100%
         ),
-        radial-gradient(ellipse 34% 16% at 49% 6%, rgba(157, 92, 255, 0.22) 0%, rgba(56, 232, 255, 0.11) 48%, transparent 80%),
-        radial-gradient(ellipse 22% 11% at 59% 3%, rgba(233, 185, 108, 0.16) 0%, transparent 75%);
-    -webkit-mask-image: radial-gradient(ellipse 52% 36% at 50% 8%, #000 0%, rgba(0, 0, 0, 0.68) 48%, transparent 82%);
-    mask-image: radial-gradient(ellipse 52% 36% at 50% 8%, #000 0%, rgba(0, 0, 0, 0.68) 48%, transparent 82%);
+        radial-gradient(ellipse 36% 52% at 50% 0%, rgba(157, 92, 255, 0.18) 0%, rgba(56, 232, 255, 0.08) 46%, transparent 78%);
 }
 
-/* Night: Subtle Bottom-Left Reflection & Vignette */
+/* Night: Lightweight Bottom-Left Corner Accent (Localized 240x240 corner, ZERO full-screen repaint!) */
 body.op-studio-active::after {
     content: "";
     position: fixed;
-    inset: 0;
+    left: 0;
+    bottom: 0;
+    width: 300px;
+    height: 260px;
     pointer-events: none;
     z-index: 1;
-    background:
-        radial-gradient(ellipse 20% 26% at 2% 96%, rgba(157, 92, 255, 0.22) 0%, rgba(56, 232, 255, 0.08) 42%, transparent 74%),
-        radial-gradient(circle at 50% 45%, transparent 48%, rgba(3, 3, 7, 0.62) 100%);
+    contain: strict;
+    background: radial-gradient(ellipse 80% 80% at 0% 100%, rgba(157, 92, 255, 0.20) 0%, rgba(56, 232, 255, 0.07) 42%, transparent 74%);
 }
 
-/* Day: Warm Ivory Vellum Sunlit Paper Glow + Tactile Cotton Rag Grain */
+/* Day: Warm Ivory Vellum Sunlit Glow (Pure CSS gradient, ZERO expensive SVG feTurbulence!) */
 body.op-studio-active.op-theme-day::before {
-    -webkit-mask-image: none;
-    mask-image: none;
+    height: 320px;
     background:
-        radial-gradient(ellipse 46% 32% at 68% 0%, rgba(217, 119, 87, 0.13) 0%, rgba(235, 198, 152, 0.09) 48%, transparent 80%),
-        radial-gradient(ellipse 36% 28% at 14% 100%, rgba(201, 100, 66, 0.08) 0%, transparent 72%);
+        radial-gradient(ellipse 52% 85% at 68% 0%, rgba(217, 119, 87, 0.12) 0%, rgba(235, 198, 152, 0.08) 50%, transparent 82%);
 }
 
 body.op-studio-active.op-theme-day::after {
-    background-image:
-        radial-gradient(circle at 50% 45%, transparent 56%, rgba(132, 112, 88, 0.09) 100%),
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E");
+    width: 340px;
+    height: 260px;
+    background: radial-gradient(ellipse 80% 80% at 0% 100%, rgba(201, 100, 66, 0.07) 0%, transparent 72%);
 }
 
 /* Minimalist Scrollbars */
@@ -469,7 +470,7 @@ body.op-studio-active #op-rail-extras .op-rail-btn.op-active {
     }
 
     /* ----------------------------------------------------------------------
-       REQ #4: ALL Left-Rail Tool Drawers Slide Out Smoothly FROM THE LEFT!
+       REQ #4 & Wide Ergonomic Drawers (Zero heavy GPU blur, fast smooth left-slide!)
        ---------------------------------------------------------------------- */
     body.op-studio-active .drawer-content:not(#right-nav-panel) {
         position: fixed !important;
@@ -478,39 +479,53 @@ body.op-studio-active #op-rail-extras .op-rail-btn.op-active {
         left: var(--op-rail-width) !important;
         right: auto !important;
         margin: 0 !important;
-        width: clamp(380px, 34vw, 520px) !important;
-        min-width: 340px !important;
-        max-width: calc(100dvw - var(--op-rail-width) - 24px) !important;
+        width: clamp(460px, 40vw, 620px) !important;
+        min-width: 380px !important;
+        max-width: calc(100dvw - var(--op-rail-width) - 20px) !important;
         height: 100dvh !important;
         max-height: 100dvh !important;
-        padding: 20px 22px 24px 22px !important;
+        padding: 20px 24px 24px 24px !important;
         border: none !important;
         border-right: 1px solid var(--op-hairline-mid) !important;
         border-radius: 0 !important;
         background: var(--op-surface-strong) !important;
-        backdrop-filter: blur(22px);
-        -webkit-backdrop-filter: blur(22px);
-        box-shadow: 24px 0 64px rgba(0, 0, 0, 0.45) !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        box-shadow: 16px 0 42px rgba(0, 0, 0, 0.42) !important;
         z-index: 3500 !important;
-        transform: translateX(-28px);
+        contain: layout style;
+        transform: translateX(-22px);
         opacity: 0;
         transition:
-            transform 340ms cubic-bezier(0.16, 1, 0.3, 1),
-            opacity 260ms ease,
-            display 340ms allow-discrete !important;
+            transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+            opacity 180ms ease,
+            display 220ms allow-discrete !important;
     }
 
-    /* Wider ergonomic canvas for rich settings drawers */
-    body.op-studio-active #WorldInfo,
-body.op-studio-active #user-settings-block,
-body.op-studio-active #Backgrounds,
-body.op-studio-active #rm_extensions_block,
-body.op-studio-active #PersonaManagement {
-        width: clamp(540px, 52vw, 820px) !important;
+    /* Extra-wide comfortable workspace for 2-column Extensions (酒馆助手等) & Rich Panels */
+    body.op-studio-active #rm_extensions_block.drawer-content,
+body.op-studio-active #rm_extensions_block.drawer-content.openDrawer {
+        width: clamp(780px, 76vw, 1200px) !important;
+    }
+
+    body.op-studio-active #WorldInfo.drawer-content,
+body.op-studio-active #WorldInfo.drawer-content.openDrawer,
+body.op-studio-active #user-settings-block.drawer-content,
+body.op-studio-active #user-settings-block.drawer-content.openDrawer,
+body.op-studio-active #Backgrounds.drawer-content,
+body.op-studio-active #Backgrounds.drawer-content.openDrawer {
+        width: clamp(720px, 70vw, 1120px) !important;
+    }
+
+    body.op-studio-active #PersonaManagement.drawer-content,
+body.op-studio-active #PersonaManagement.drawer-content.openDrawer,
+body.op-studio-active #AdvancedFormatting.drawer-content,
+body.op-studio-active #AdvancedFormatting.drawer-content.openDrawer {
+        width: clamp(560px, 52vw, 800px) !important;
     }
 
     body.op-studio-active.op-theme-day .drawer-content:not(#right-nav-panel) {
-        box-shadow: 20px 0 56px rgba(42, 32, 22, 0.14) !important;
+        box-shadow: 16px 0 40px rgba(42, 32, 22, 0.14) !important;
     }
 
     body.op-studio-active .drawer-content:not(#right-nav-panel).openDrawer {
@@ -525,7 +540,7 @@ body.op-studio-active #PersonaManagement {
     @starting-style {
 
         body.op-studio-active .drawer-content:not(#right-nav-panel).openDrawer {
-            transform: translateX(-32px);
+            transform: translateX(-24px);
             opacity: 0;
         }
     
@@ -533,54 +548,55 @@ body.op-studio-active #PersonaManagement {
 
     /* ----------------------------------------------------------------------
        REQ #3: Borderless Floating Pop-Out Character Gallery Overlay (#right-nav-panel)
-       Detaches cleanly from old cramped sidebar into an art museum modal!
+       Fast solid-alpha translucent panel (ZERO 26px full-screen blur lag!)
        ---------------------------------------------------------------------- */
     body.op-studio-active #right-nav-panel.fillRight {
         position: fixed !important;
-        inset: 26px 32px 26px calc(var(--op-rail-width) + 28px) !important;
+        inset: 22px 28px 22px calc(var(--op-rail-width) + 24px) !important;
         width: auto !important;
         height: auto !important;
         max-height: none !important;
         max-width: none !important;
         margin: 0 !important;
-        padding: 26px 34px 28px 34px !important;
-        background: var(--op-surface-modal) !important;
-        backdrop-filter: blur(26px) saturate(1.12);
-        -webkit-backdrop-filter: blur(26px) saturate(1.12);
+        padding: 24px 30px 26px 30px !important;
+        background: var(--op-surface-strong) !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
         border: 1px solid var(--op-hairline) !important;
         border-radius: 6px !important;
-        box-shadow: 0 32px 96px rgba(0, 0, 0, 0.65) !important;
+        box-shadow: 0 24px 64px rgba(0, 0, 0, 0.58) !important;
         z-index: 3600 !important;
-        transform: scale(0.975) translateY(8px);
+        contain: layout style;
+        transform: scale(0.985);
         opacity: 0;
         transition:
-            transform 320ms cubic-bezier(0.16, 1, 0.3, 1),
-            opacity 240ms ease,
-            display 320ms allow-discrete !important;
+            transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+            opacity 170ms ease,
+            display 200ms allow-discrete !important;
     }
 
     body.op-studio-active.op-theme-day #right-nav-panel.fillRight {
-        box-shadow: 0 28px 80px rgba(44, 34, 24, 0.18) !important;
+        box-shadow: 0 22px 60px rgba(44, 34, 24, 0.18) !important;
     }
 
     body.op-studio-active #right-nav-panel.fillRight.openDrawer {
         display: flex !important;
         flex-direction: column !important;
-        transform: scale(1) translateY(0);
+        transform: scale(1);
         opacity: 1;
     }
 
     @starting-style {
 
         body.op-studio-active #right-nav-panel.fillRight.openDrawer {
-            transform: scale(0.97) translateY(10px);
+            transform: scale(0.985);
             opacity: 0;
         }
     
 }
 
     /* ======================================================================
-       Main Stage (#sheld) — Clean Full Canvas & Auto-Portrait Split
+       Main Stage (#sheld) — O(1) Class-Driven Geometry (Zero streaming :has() cost!)
        ====================================================================== */
 
     body.op-studio-active #sheld {
@@ -597,14 +613,13 @@ body.op-studio-active #PersonaManagement {
         z-index: 30;
     }
 
-    /* Lobby View: Full airy widescreen gallery canvas */
-    body.op-studio-active #sheld:has(.welcomePanel) {
+    /* Lobby View: O(1) body.op-is-lobby (plus :has() fallback only for pure JSON without extension) */
+    body.op-studio-active.op-is-lobby #sheld {
         max-width: min(1480px, calc(100dvw - var(--op-rail-width) - 44px)) !important;
     }
 
-    /* When Left Portrait is Open (Auto Portrait #op-auto-portrait OR native .zoomed_avatar[forChar] OR waifuMode) */
-    body.op-studio-active:has(#op-auto-portrait:not(.op-collapsed)) #sheld,
-body.op-studio-active:has(.zoomed_avatar[forChar]:not([style*="display: none"])) #sheld,
+    /* When Left Portrait is Open: O(1) body.op-has-portrait (no body:has() tree scans per token!) */
+    body.op-studio-active.op-has-portrait #sheld,
 body.op-studio-active.waifuMode #sheld {
         top: var(--op-masthead-height) !important;
         bottom: 18px !important;
@@ -795,7 +810,6 @@ body.op-studio-active .zoomed_avatar[forChar] .panelControlBar {
         font-size: 11px;
         letter-spacing: 0.08em;
         cursor: pointer;
-        backdrop-filter: blur(8px);
         opacity: 0;
         transition: opacity 200ms ease, background-color 180ms ease;
     }
@@ -824,7 +838,6 @@ body.op-studio-active .zoomed_avatar[forChar]:hover .panelControlBar {
         font-size: 11px;
         letter-spacing: 0.14em;
         cursor: pointer;
-        backdrop-filter: blur(10px);
         transition: color 180ms ease, border-color 180ms ease;
     }
 
@@ -871,7 +884,7 @@ body.op-studio-active .zoomed_avatar[forChar]:hover .panelControlBar {
    3. External Lobby — Infinite Scrollable Editorial Bento Gallery (REQ #1 & #2)
    ========================================================================== */
 
-body.op-studio-active #chat:has(.welcomePanel) {
+body.op-studio-active.op-is-lobby #chat {
     background: transparent !important;
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
@@ -1028,7 +1041,13 @@ body.op-studio-active .welcomeRecent .recentChatList .recentChat {
     isolation: isolate;
     gap: 0 !important;
     box-shadow: var(--op-card-float-shadow);
-    transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 280ms ease;
+    transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+/* Off-screen overflow lobby cards skip layout/paint until scrolled into view */
+body.op-studio-active .welcomeRecent .recentChatList .recentChat:nth-of-type(n+7):not(:hover) {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 270px;
 }
 
 /* Featured Hero Card 1: Exact Tall 2:3 Portrait Proportions (1 col x 2 rows) */
@@ -1118,9 +1137,8 @@ body.op-studio-active .welcomeRecent .recentChatList .recentChat .avatar img {
     object-position: center 15% !important;
     border: none !important;
     border-radius: 0 !important;
-    filter: brightness(0.92) contrast(1.05) saturate(1.03);
-    transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1), filter 280ms ease;
-    will-change: transform;
+    filter: brightness(0.92) contrast(1.04);
+    transition: transform 320ms ease;
 }
 
 body.op-studio-active .welcomeRecent .recentChatList .recentChat[data-op-orient="landscape"] .avatar img {
@@ -1259,12 +1277,11 @@ body.op-studio-active .welcomeRecent .recentChatList .recentChat:focus-within .c
 }
 
 body.op-studio-active .welcomeRecent .recentChatList .recentChat .chatActions button {
-    background: rgba(10, 11, 16, 0.76) !important;
+    background: rgba(10, 11, 16, 0.84) !important;
     border: 1px solid rgba(255, 255, 255, 0.22) !important;
     border-radius: 0 !important;
     color: #f8f6f2 !important;
     padding: 5px 7px !important;
-    backdrop-filter: blur(8px);
 }
 
 body.op-studio-active .welcomeRecent .recentChatList .recentChat .chatActions button:hover {
@@ -1403,7 +1420,7 @@ body.op-studio-active #rm_print_characters_block .bogus_folder_select_back {
     grid-column: 1 / -1;
 }
 
-/* Completely BORDERLESS Floating Gallery Portrait Cards */
+/* Completely BORDERLESS Floating Gallery Portrait Cards (Fast content-visibility + Zero VRAM bloat!) */
 body.op-studio-active #rm_print_characters_block .character_select,
 body.op-studio-active #rm_print_characters_block .group_select,
 body.op-studio-active #rm_print_characters_block .bogus_folder_select:not(.bogus_folder_select_back),
@@ -1430,15 +1447,20 @@ body.op-studio-active.charListGrid #rm_print_characters_block .bogus_folder_sele
     isolation: isolate;
     cursor: pointer;
     box-shadow: var(--op-card-float-shadow);
-    transition:
-        transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
-        box-shadow 300ms ease;
+    transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+/* Skip off-screen layout/paint for non-selected, non-hovered gallery cards */
+body.op-studio-active #rm_print_characters_block .character_select:not(.character_selected):not(:hover),
+body.op-studio-active #rm_print_characters_block .group_select:not(.character_selected):not(:hover) {
+    content-visibility: auto;
+    contain-intrinsic-size: 190px 253px;
 }
 
 body.op-studio-active #rm_print_characters_block .character_select:hover,
 body.op-studio-active #rm_print_characters_block .group_select:hover,
 body.op-studio-active #rm_print_characters_block .bogus_folder_select:not(.bogus_folder_select_back):hover {
-    transform: translateY(-6px) scale(1.015);
+    transform: translateY(-4px);
     box-shadow: var(--op-card-hover-shadow);
 }
 
@@ -1469,15 +1491,128 @@ body.op-studio-active #rm_print_characters_block .bogus_folder_select:not(.bogus
     object-position: center 16% !important;
     border: none !important;
     border-radius: 0 !important;
-    filter: brightness(0.92) contrast(1.03);
-    transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1), filter 280ms ease;
-    will-change: transform;
+    filter: brightness(0.92);
+    transition: transform 280ms ease;
 }
 
 body.op-studio-active #rm_print_characters_block .character_select:hover .avatar img,
 body.op-studio-active #rm_print_characters_block .group_select:hover .avatar img {
-    transform: scale(1.05);
-    filter: brightness(1.0) contrast(1.05);
+    transform: scale(1.035);
+}
+
+/* --------------------------------------------------------------------------
+   4B. Bulk Edit / Multi-Select Character Delete Visual Indicator (Night + Day)
+   Makes selected cards unmistakable over full-bleed cover artwork!
+   -------------------------------------------------------------------------- */
+
+/* Unselected cards in Bulk Edit mode show an empty top-left selection ring */
+body.op-studio-active #rm_print_characters_block.group_overlay_mode_select .character_select::after,
+body.op-studio-active #rm_print_characters_block.bulk_select .character_select::after {
+    content: "";
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    width: 24px;
+    height: 24px;
+    z-index: 6;
+    border-radius: 3px;
+    border: 2px solid rgba(255, 255, 255, 0.78);
+    background: rgba(8, 9, 14, 0.55);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--op-font-ui);
+    font-size: 14px;
+    font-weight: 700;
+    color: #ffffff;
+    transition: background-color 140ms ease, border-color 140ms ease, transform 140ms ease;
+}
+
+/* Selected character cards: High-contrast frame + solid ✓ badge + tinted overlay + inset scale! */
+body.op-studio-active #rm_print_characters_block.group_overlay_mode_select .character_select.character_selected,
+body.op-studio-active #rm_print_characters_block.bulk_select .character_select.character_selected,
+body.op-studio-active #rm_print_characters_block .character_select.character_selected,
+body.op-studio-active.charListGrid #rm_print_characters_block .character_select.character_selected,
+body.op-studio-active #rm_print_characters_block.bulk_select .character_select:has(.bulk_select_checkbox:checked),
+body.op-studio-active.charListGrid #rm_print_characters_block.bulk_select .character_select:has(.bulk_select_checkbox:checked) {
+    content-visibility: visible !important;
+    transform: scale(0.955) !important;
+    outline: 3px solid var(--op-accent-primary) !important;
+    outline-offset: -3px !important;
+    box-shadow: 0 0 0 2px var(--op-accent-primary), 0 0 22px rgba(56, 232, 255, 0.45) !important;
+}
+
+body.op-studio-active.op-theme-day #rm_print_characters_block.group_overlay_mode_select .character_select.character_selected,
+body.op-studio-active.op-theme-day #rm_print_characters_block.bulk_select .character_select.character_selected,
+body.op-studio-active.op-theme-day #rm_print_characters_block .character_select.character_selected,
+body.op-studio-active.op-theme-day.charListGrid #rm_print_characters_block .character_select.character_selected,
+body.op-studio-active.op-theme-day #rm_print_characters_block.bulk_select .character_select:has(.bulk_select_checkbox:checked),
+body.op-studio-active.op-theme-day.charListGrid #rm_print_characters_block.bulk_select .character_select:has(.bulk_select_checkbox:checked) {
+    outline: 3px solid #c96442 !important;
+    box-shadow: 0 0 0 2px #c96442, 0 10px 26px rgba(201, 100, 66, 0.34) !important;
+}
+
+body.op-studio-active #rm_print_characters_block .character_select.character_selected::before,
+body.op-studio-active #rm_print_characters_block.bulk_select .character_select:has(.bulk_select_checkbox:checked)::before {
+    background: linear-gradient(
+        180deg,
+        rgba(56, 232, 255, 0.24) 0%,
+        rgba(56, 232, 255, 0.14) 48%,
+        rgba(6, 12, 20, 0.90) 100%
+    ) !important;
+    box-shadow: inset 0 0 0 3px #38e8ff !important;
+}
+
+body.op-studio-active.op-theme-day #rm_print_characters_block .character_select.character_selected::before,
+body.op-studio-active.op-theme-day #rm_print_characters_block.bulk_select .character_select:has(.bulk_select_checkbox:checked)::before {
+    background: linear-gradient(
+        180deg,
+        rgba(201, 100, 66, 0.30) 0%,
+        rgba(201, 100, 66, 0.16) 48%,
+        rgba(28, 16, 12, 0.88) 100%
+    ) !important;
+    box-shadow: inset 0 0 0 3px #c96442 !important;
+}
+
+body.op-studio-active #rm_print_characters_block .character_select.character_selected::after,
+body.op-studio-active #rm_print_characters_block.bulk_select .character_select:has(.bulk_select_checkbox:checked)::after {
+    content: "✓" !important;
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    width: 26px;
+    height: 26px;
+    z-index: 6;
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--op-font-ui);
+    font-size: 15px;
+    font-weight: 800;
+    background: var(--op-accent-primary) !important;
+    border: 2px solid #ffffff !important;
+    color: #05060a !important;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.55) !important;
+}
+
+body.op-studio-active.op-theme-day #rm_print_characters_block .character_select.character_selected::after,
+body.op-studio-active.op-theme-day #rm_print_characters_block.bulk_select .character_select:has(.bulk_select_checkbox:checked)::after {
+    background: #c96442 !important;
+    color: #ffffff !important;
+}
+
+body.op-studio-active #character_context_menu {
+    background: var(--op-surface-strong) !important;
+    border: 1px solid var(--op-hairline-mid) !important;
+    border-radius: 2px !important;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45) !important;
+}
+
+body.op-studio-active #character_context_menu ul li button {
+    color: var(--op-text-bright) !important;
 }
 
 /* Soft Bottom Vignette For Effortless Serif Readability */
@@ -1578,14 +1713,15 @@ body.op-studio-active #rm_print_characters_block .ch_fav_icon {
 
 body.op-studio-active #chat {
     background: var(--op-chat-bg) !important;
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
     border: 1px solid var(--op-hairline) !important;
     border-radius: 2px !important;
     padding: 24px 30px 30px 30px !important;
     gap: 20px;
-    box-shadow: 0 10px 32px rgba(0, 0, 0, 0.08);
+    box-shadow: none;
     text-shadow: none !important;
+    contain: layout style;
 }
 
 body.op-studio-active.waifuMode #chat {
@@ -1597,10 +1733,16 @@ body.op-studio-active.bubblechat #chat .mes {
     background: transparent !important;
     border: none !important;
     border-radius: 0 !important;
-    padding: 10px 4px !important;
+    padding: 14px 12px !important;
     margin: 0 !important;
     box-shadow: none !important;
     align-items: flex-start;
+}
+
+/* Skip off-screen layout/paint for older chat messages in long RP sessions! */
+body.op-studio-active #chat .mes:not(.last_mes) {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 180px;
 }
 
 /* ---- 5A. AI / Bot Message (Open Editorial Prose + Warm Gold / Terracotta Rule) ---- */
@@ -1939,14 +2081,15 @@ body.op-studio-active #send_form {
     flex-wrap: wrap;
     align-items: center;
     background: var(--op-input-bg) !important;
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
     border: 1px solid var(--op-hairline-mid) !important;
     border-radius: 2px !important;
     padding: 6px 10px !important;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
     overflow: hidden !important;
-    transition: border-color 220ms ease, box-shadow 220ms ease;
+    contain: layout paint;
+    transition: border-color 180ms ease;
 }
 
 body.op-studio-active.op-theme-day #send_form {
@@ -2271,20 +2414,19 @@ body.op-studio-active #toast-container > .toast-warning { border-left-color: var
 body.op-studio-active #toast-container > .toast-success { border-left-color: var(--op-ok) !important; }
 
 /* Backdrop Dimmer Managed by Companion Extension Behind Open Modals
-   Must remain below #top-settings-holder (3010) so #right-nav-panel sits razor-sharp above it! */
+   Fast translucent scrim (ZERO double-blur GPU stall!) below #top-settings-holder (3010) */
 body.op-studio-active #op-gallery-backdrop {
     position: fixed;
     inset: 0;
     z-index: 3004;
-    background: rgba(3, 4, 8, 0.56);
-    backdrop-filter: blur(5px);
+    background: rgba(3, 4, 8, 0.72);
     opacity: 0;
     pointer-events: none;
-    transition: opacity 240ms ease;
+    transition: opacity 180ms ease;
 }
 
 body.op-studio-active.op-theme-day #op-gallery-backdrop {
-    background: rgba(38, 30, 22, 0.24);
+    background: rgba(38, 30, 22, 0.34);
 }
 
 body.op-studio-active #op-gallery-backdrop.op-visible {
@@ -2646,6 +2788,14 @@ body.op-studio-active #op-auto-portrait .op-portrait-close {
    9. Accessibility & Low-Performance Mode Compliance (No Blur / Reduced Motion)
    ========================================================================== */
 
+/* Neutralize SillyTavern's native expensive full-screen backdrop-filter blurs on modals & popups */
+body.op-studio-active #shadow_popup,
+body.op-studio-active #bulk_tag_shadow_popup,
+body.op-studio-active #shadow_character_popup,
+body.op-studio-active #extensionsMenu,
+body.op-studio-active #options,
+body.op-studio-active .popup,
+body.op-studio-active dialog.popup,
 body.op-studio-active.no-blur #chat,
 body.op-studio-active.no-blur #right-nav-panel,
 body.op-studio-active.no-blur #send_form,
@@ -2655,6 +2805,15 @@ body.op-studio-active.no-blur #extensionsMenu,
 body.op-studio-active.no-blur .popup {
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
+}
+
+body.op-studio-active.no-blur #chat,
+body.op-studio-active.no-blur #right-nav-panel,
+body.op-studio-active.no-blur #send_form,
+body.op-studio-active.no-blur .drawer-content,
+body.op-studio-active.no-blur #options,
+body.op-studio-active.no-blur #extensionsMenu,
+body.op-studio-active.no-blur .popup {
     background: var(--op-surface-strong) !important;
 }
 
